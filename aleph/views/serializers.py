@@ -1,5 +1,6 @@
 import logging
 import re
+from typing import Any
 
 from banal import ensure_list
 from flask import request
@@ -36,6 +37,8 @@ log = logging.getLogger(__name__)
 
 TRACER_URI = env.get("REDIS_URL")
 BASE64_ENCODED_PATTERN = re.compile(r"=\?{1}(.+)\?{1}([B|Q])\?{1}(.+)\?{1}=.*")
+# Values beyond this per property are returned as plain IDs, not resolved
+MAX_RESOLVE_VALUES = 1000
 
 
 class Serializer(object):
@@ -211,7 +214,7 @@ class PermissionSerializer(Serializer):
 
 
 class EntitySerializer(Serializer):
-    def collect(self, obj):
+    def collect(self, obj: dict[str, Any]) -> None:
         self.queue(Collection, obj.get("collection_id"))
         self.queue(Role, obj.get("role_id"))
         schema = model.get(obj.get("schema"))
@@ -225,7 +228,7 @@ class EntitySerializer(Serializer):
             prop_range = prop.range
             if prop_range is not None and prop_range.is_a(Document.SCHEMA):
                 prop_range = model.get(Document.SCHEMA)
-            for value in ensure_list(values):
+            for value in ensure_list(values)[:MAX_RESOLVE_VALUES]:
                 self.queue(Entity, value, schema=prop_range)
 
     def _serialize(self, obj):  # noqa: C901

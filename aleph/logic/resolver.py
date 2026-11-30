@@ -5,6 +5,9 @@
 #
 import logging
 from collections import defaultdict
+from collections.abc import Generator
+from itertools import batched
+from typing import Any
 
 from banal import ensure_list
 from normality import stringify
@@ -19,6 +22,8 @@ from aleph.logic.roles import get_role
 from aleph.model import Alert, Collection, Entity, EntitySet, Export, Role
 
 log = logging.getLogger(__name__)
+# Elasticsearch rejects an `ids` query with more values than `max_result_window`
+BATCH_SIZE = 1000
 LOADERS = {
     Role: get_role,
     Collection: get_collection,
@@ -28,7 +33,16 @@ LOADERS = {
 }
 
 
-def cached_entities_by_ids(ids, schemata=None):
+def _entities_by_ids_batched(
+    ids: list[str], schemata: Any = None
+) -> Generator[dict[str, Any], None, None]:
+    for batch in batched(ids, BATCH_SIZE):
+        yield from entities_by_ids(list(batch), schemata)
+
+
+def cached_entities_by_ids(
+    ids: Any, schemata: Any = None
+) -> Generator[dict[str, Any], None, None]:
     """Iterate over unpacked entities based on a search for the given
     entity IDs."""
     ids = ensure_list(ids)
@@ -41,7 +55,7 @@ def cached_entities_by_ids(ids, schemata=None):
             entities[entity.get("id")] = entity
 
     missing = [i for i in ids if entities.get(i) is None]
-    for entity in entities_by_ids(missing, schemata):
+    for entity in _entities_by_ids_batched(missing, schemata):
         entities[entity["id"]] = entity
         key = cache.object_key(Entity, entity["id"])
         cache.set_complex(key, entity, expires=60 * 60 * 2)
@@ -70,7 +84,7 @@ def queue(stub, clazz, key, schema=None):
     stub._rx_queue.add((clazz, key, schema))
 
 
-def resolve(stub):
+def resolve(stub: Any) -> None:
     _instrument_stub(stub)
     cache_keys = {}
     schemata = {}
@@ -95,9 +109,9 @@ def resolve(stub):
                     value = loader(key)
         stub._rx_cache[(clazz, key)] = value
 
-    # Fetch entity cache misses directly from ES (single mget), cache results
+    # Fetch entity cache misses directly from ES (batched), cache results
     for schema, ids in entity_misses.items():
-        for entity in entities_by_ids(ids, schema):
+        for entity in _entities_by_ids_batched(ids, schema):
             entity_id = entity.get("id")
             cid = cache.object_key(Entity, entity_id)
             cache.set_complex(cid, entity, expires=60 * 60 * 2)
