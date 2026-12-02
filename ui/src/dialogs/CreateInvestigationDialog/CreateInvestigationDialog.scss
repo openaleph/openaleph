@@ -1,0 +1,45 @@
+@import 'app/variables.scss';
+
+.CreateInvestigationDialog {
+    .#{$bp-ns}-control.#{$bp-ns}-checkbox {
+        margin-bottom: 0;
+    }
+
+    &__body {
+        max-height: 70vh;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    .settings-table {
+        width: 100%;
+        border-spacing: 0 2px;
+        margin-bottom: $aleph-grid-size;
+
+        td {
+            padding-top: $aleph-grid-size * 0.5;
+            padding-bottom: $aleph-grid-size * 0.5;
+            vertical-align: middle;
+        }
+
+        .other-rows,
+        th:not(:first-child):not(.action-cell) {
+            width: $aleph-grid-size * 7;
+            text-align: center;
+
+            .#{$bp-ns}-checkbox {
+                display: inline-block;
+                margin-right: 0;
+            }
+        }
+
+        .action-cell {
+            width: $aleph-grid-size * 4;
+            text-align: center;
+        }
+    }
+
+    .email-row .#{$bp-ns}-input-group {
+        width: 100%;
+    }
+}
