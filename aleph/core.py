@@ -2,8 +2,7 @@ import logging
 from typing import Any
 from urllib.parse import urlencode, urljoin
 
-import sentry_sdk
-from anystore.logging import configure_logging
+from anystore.logging import configure_logging, init_sentry
 from flask import Flask, request
 from flask import url_for as flask_url_for
 from flask_babel import Babel
@@ -12,7 +11,6 @@ from flask_migrate import Migrate
 from flask_sqlalchemy import SQLAlchemy
 from followthemoney import set_model_locale
 from openaleph_search.core import get_es
-from sentry_sdk.integrations.flask import FlaskIntegration
 from servicelayer.archive import init_archive
 from servicelayer.cache import get_redis
 from servicelayer.extensions import get_extensions
@@ -57,17 +55,7 @@ def create_app(config: dict[str, Any] | None = None) -> Flask:
     configure_logging()
     logging.getLogger("watchdog").setLevel(logging.INFO)
 
-    if SETTINGS.SENTRY_DSN:
-        sentry_sdk.init(
-            dsn=SETTINGS.SENTRY_DSN,
-            integrations=[
-                FlaskIntegration(),
-            ],
-            traces_sample_rate=0,
-            release=aleph_version,
-            environment=SETTINGS.SENTRY_ENVIRONMENT,
-            send_default_pii=False,
-        )
+    init_sentry(release=aleph_version)
     app = Flask("aleph")
     app.config.from_object(SETTINGS)
     app.config.update(config)

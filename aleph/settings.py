@@ -234,9 +234,6 @@ class Settings:
 
         ###############################################################################
         # Instrumentation and observability
-        self.SENTRY_DSN = env.get("SENTRY_DSN", None)
-        self.SENTRY_ENVIRONMENT = env.get("SENTRY_ENVIRONMENT", "")
-
         self.PROMETHEUS_ENABLED = env.to_bool("PROMETHEUS_ENABLED", False)
         self.PROMETHEUS_PORT = env.to_int("PROMETHEUS_PORT", 9100)
 
