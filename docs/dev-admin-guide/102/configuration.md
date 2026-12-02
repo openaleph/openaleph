@@ -439,7 +439,7 @@ HTTPS enforcement, HSTS, security headers (Content Security Policy, Permissions-
 
 #### `SENTRY_ENVIRONMENT`
 - **Type**: String
-- **Default**: `""`
+- **Default**: `production`
 - **Description**: Environment name for Sentry reports (e.g., `production`, `staging`).
 
 ### Metrics
