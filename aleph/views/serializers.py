@@ -290,6 +290,10 @@ class EntitySerializer(Serializer):
         # Phasing out multi-values here (2021-01):
         obj["created_at"] = min(ensure_list(obj.get("created_at")), default=None)
         obj["updated_at"] = max(ensure_list(obj.get("updated_at")), default=None)
+        # nk-style processing metadata
+        obj["first_seen"] = min(ensure_list(obj.get("first_seen")), default=None)
+        obj["last_seen"] = max(ensure_list(obj.get("last_seen")), default=None)
+        obj["last_change"] = max(ensure_list(obj.get("last_change")), default=None)
 
         # Adding processing triggers and status for documents only (detail view)
         if self.detail_view and proxy.schema.is_a(Document.SCHEMA):
