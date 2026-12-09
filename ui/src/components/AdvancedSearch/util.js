@@ -1,7 +1,9 @@
 export const FIELDS = [
   {
     key: 'all',
-    re: /[^\s]+/g,
+    // A field range such as `date:[2020-01-01 TO 2020-01-05]` contains
+    // spaces but is one term, so it is matched before the plain-word case.
+    re: /[^\s]+:[[{][^\]}]*[\]}]|[^\s]+/g,
     process: (t) => t,
     compose: (t) => t,
   },

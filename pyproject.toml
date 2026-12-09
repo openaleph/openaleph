@@ -70,7 +70,8 @@ debugpy = "^1.8.8"
 ipython = "^8.29.0"
 coverage = "^7.6.4"
 nose = "^1.3.7"
-bump2version = "^1.0.1"
+commitizen = "^4.20.1"
+putfs = {extras = ["client"], version = "^0.6.5"}
 black = "^26.1.0"
 ruff = "^0.15.0"
 isort = "^5.13.2"
@@ -81,6 +82,16 @@ pre-commit = "^4.5.1"
 zensical = "^0.0.36"
 lxml = "^6.1.1"
 
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version_provider = "pep621"
+version_scheme = "semver2"
+version_files = ["aleph/__init__.py:__version__", "ui/package.json:\"version\""]
+tag_format = "$version"
+annotated_tag = true
+update_changelog_on_bump = true
+ignored_tag_formats = ["test-*", "debug-*"]
 
 [build-system]
 requires = ["poetry-core"]
