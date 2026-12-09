@@ -1,370 +1,1336 @@
-## 3.15.4 (02-11-2023)
-- Helm chart now makes use of k8s autoscaling/v2 API, requiring Kubernetes 1.23+
+## Unreleased
 
-## 3.15.3 (26-10-2023)
-- Reduced docker image size
-- Updated SECURITY.md
-- New user guide
-- Make it possible to manually trigger a docs deployment by @tillprochaska in #3226
-- Added redirects for the old user guide
-- Updates to the dev environment (note the postgres container version upgrade)
-- Fix multiple token highlighting in search results
-- Updated dependencies
+### Feat
 
-## 3.15.1 (08-09-2023)
-- Document how to enable IAM role-based auth between EC2 and S3
-- Add a simple script to generate test emails
-- Derive "safeHtml" from all "bodyHtml" values
-- Fix user guide link
-- Recommend ingest-file 3.19.2
-- Updated dependencies
+- **ui**: first_seen,last_seen,last_change in entity detail screen
+- use sentry integration via anystore
 
-## 3.14.3 (28-06-2023)
-- Introduced two new Settings which controll the scroll window of ElasticSearch queries made during xref operations:
-    - ALEPH_XREF_SCROLL (defaults to 5m) is the 'scroll' parameter used on ES scan() calls for xref operations and configures how long a consistent view of the index should be maintained for scrolled search
-    - ALEPH_XREF_SCROLL_SIZE (defaults to 1000) is the 'size' parameter used on ES scan() calls for xref operations
-    and configures the size (per shard) of the batch sent for each iteration of a scan
-- Updated translations
-- Removed unneccessary packages from the UI Docker image
+### Fix
 
-## 3.14.1 (11-05-2023)
-- Support for error tracking via Sentry
-- Fix a flaky UI test (#3011)
-- Reference ghcr.io docker repository everywhere
-- Configure bump2version to keep versions in contrib/ up-to-date
-- Bump ingest-file to 3.18.4
+- **resolver**: cap inlined entities
 
-## 3.14.0 (30-03-2023)
+## 5.4.1 (2026-11-27)
 
-- Numerous library upgrades
-- Updated Timelines feature. Timeslines are now more user friendly, better to look at and come with a new chart view that allow you to see your timelines on a line.
+### Fix
 
-## 3.13.1-rc1 (09-11-2022)
+- **ui**: render pdf even if Page entities are not known (yet)
 
-- Library upgrades
-- New version of ingest-file library
-- New minor version of followthemoney
-- FtM version is now displayed in the about us page
-- fixed issue with some redirects not working correctly
-- Updated the JSON log format
+## 5.4.1-rc2 (2026-11-26)
 
-## 3.13.0 (21-11-2022)
+### Fix
 
-- Library upgrades
-- Minor fixes
-- Updated Aleph to use Blueprint 4 (previous version was blueprint3)
-- react-ftm has now been re-integrated with Aleph. The react-ftm library will now be deprecated
-- Fixed the icon colour and alignment in network diagrams
-- Fixed issue with scroll position resetting
-- Fix investigation sidebar width
-- Handle off-by-one bug in table viewer
+- **migrations**: re-order upgrade steps
+- preserve uploaded filenames when ingest metadata omits them
 
-## 3.12.7
+### Refactor
 
-- Library upgrades
-- Minor fixes
-- Updated to react-ftm v2.6.8, this release contains some small bugfixes and accessibility improvements
-- improvements to highlighting in search results. We now display highlighted results within the raw text documents.
-- Better handling of status messages without the need for Aleph re-deployment
-- Updated contact details
-- Updated custom settings in Aleph. There is now a mechanism for setting these via environment variables.
+- **ui**: simplify nginx, document reverse proxy
+- **api**: remove cors/ratelimit/other reverse proxy concerns
+
+## 5.4.1-rc1 (2026-11-25)
+
+### Fix
+
+- **ui**: use new static serve host
+
+## 5.4.0 (2026-11-16)
+
+## 5.4.0-rc3 (2026-11-15)
+
+### Fix
+
+- **docs**: raise the reindex throughput
+- **profiles**: only refresh the given entity's profile fragment
+
+## 5.4.0-rc2 (2026-11-04)
+
+## 5.4.0-rc1 (2026-11-02)
+
+### Feat
+
+- **collection**: maintenance mode per collection
+- **ui**: adapt new static layout for ftm-assets
+- **cli**: add collection update
+- **indexer**: sample id ranges for huge collections
+- **cli**: exclude collections from reindex-full
+- **indexer**: specify special queue name
+- **indexer**: use id ranges from fragment store
+- use unsafe serialization for index aggregator
+- **reindex**: drop unused options, longer procrastinate stalled timeout
+- **api/roles**: toggle suggest endpoint via setting
+- **cli**: add collection configure
+
+### Fix
+
+- **search/query**: fix writeable collection id lookup
+- **tests**: adapt new lakehouse
+- **cli**: repair `aleph status` for new procrastinate status API
+- **ui/queries**: exclude more unnecessary payloads
+- **ui/queries**: reduce payload of document children queries
+- **tasks**: serialize None id range payload
+- **deps**: postgres extra
+- **logic/collections**: re-add origin filter for xref reindex
+- **cli**: rename collection configure command
+
+## 5.3.3-rc3 (2026-09-16)
+
+### Feat
+
+- **cli**: stream all checksums
+
+### Fix
+
+- **cli**: ignore external lakehouse collections for checksums export
+
+## 5.3.3-rc2 (2026-09-09)
+
+### Fix
+
+- **repo/archive**: adapt to new path convention logic
+
+## 5.3.3-rc1 (2026-09-09)
+
+### Feat
+
+- **archive**: resolve blobs from external lakehouse
+- **collection**: add lakehouse_uri field for external collections (db migration)
+
+### Fix
+
+- **ui**: really show share dialog for external collections
+- **ui**: show share dialog for external collections
+- **tests/archive_api**: drop unused public url test
+- **repo/archive**: use custom base url for signing
+- **tests/collections_api**: use non-casefile for testing
+
+## 5.3.2 (2026-08-24)
+
+## 5.3.2-rc4 (2026-08-24)
+
+### Fix
+
+- **tracer**: fix and test translation status roundtrip
+- **views**: archive healthz, translation process tracer
+- **settings**: boolify correctly (fixes #124)
+
+## 5.3.2-rc3 (2026-08-24)
+
+## 5.3.2-rc2 (2026-08-22)
+
+### Fix
+
+- **tests**: use non-admin user for non-admin test
+
+## 5.3.2-rc1 (2026-08-21)
+
+### Fix
+
+- **collections**: honor --casefile flag for client collection create for admin users
+- openaleph-search configure import
+- sort order for dataset searches
+
+## 5.3.1 (2026-08-07)
+
+## 5.3.1-rc6 (2026-08-05)
+
+### Feat
+
+- **api/archive**: lower token expiry
+
+## 5.3.1-rc5 (2026-07-31)
+
+### Fix
+
+- memory leak
+- tab separator option
+- missing import
+
+## 5.3.1-rc4 (2026-07-29)
+
+### Feat
+
+- **xref**: optionally disable reify mentions
+- text-based percolation endpoint (POST /api/2/percolate) (#107)
+- **threads**: render truncated threads instead of refusing, raise page limit
+- **threads**: show the thread view for Message entities, not just Email
+
+## 5.3.1-rc3 (2026-07-17)
+
+### Feat
+
+- skip unnecessary archive url hop
+
+### Fix
+
+- **tests**: mock archive_api test correctly
+- always fetch fresh archive signed url
+
+## 5.3.1-rc2 (2026-07-15)
+
+### Feat
+
+- replace lxml with nh3 for html sanitizing
+
+### Fix
+
+- **docs/docker**: add missing ES env flag to example
+
+## 5.3.1-rc1 (2026-07-05)
+
+### Fix
+
+- **queues**: honor dehydration setting
+- **docker**: pass ftm schema commit explicitly
+
+## 5.3.0 (2026-06-04)
+
+### Fix
+
+- **authz**: serialize is_investigator in token
+
+## 5.3.0-rc18 (2026-05-27)
+
+### Fix
+
+- **cli**: Flag properly upgrade destructive
+
+## 5.3.0-rc17 (2026-05-27)
+
+## 5.3.0-rc16 (2026-05-26)
+
+## 5.3.0-rc15 (2026-05-21)
+
+## 5.3.0-rc14 (2026-05-17)
+
+## 5.3.0-rc13 (2026-05-17)
+
+## 5.3.0-rc12 (2026-05-17)
+
+## 5.3.0-rc11 (2026-05-16)
+
+## 5.3.0-rc10 (2026-05-04)
+
+## 5.3.0-rc9 (2026-04-29)
+
+### Refactor
+
+- Refactor EntityView modes to reuse components
+
+## 5.3.0-rc8 (2026-04-29)
+
+### Feat
+
+- **ui**: Render SearchFacet in entity tabs as well
+
+### Fix
+
+- **ui/selectors**: Fix screwed up captions
+- **query**: Fix limit in MessageThreadQuery
+
+## 5.3.0-rc7 (2026-04-27)
+
+## 5.3.0-rc6 (2026-04-27)
+
+## 5.3.0-rc5 (2026-04-25)
+
+### Feat
+
+- **api/entities**: MultiMentionsQuery endpoint
+
+## 5.3.0-rc4 (2026-04-25)
+
+### Fix
+
+- **ui/selectors**: Fix screwed up captions
+- openapi.json api path
+- **api/entities**: Include required props for Email
+- **api/entities**: Fix thread endpoint for no threads
+
+### Refactor
+
+- mkdocs -> zensical
+
+### Perf
+
+- **ui/queries**: Dehydrate MentionsQuery
+
+## 5.3.0-rc3 (2026-04-23)
+
+## 5.3.0-rc2 (2026-04-23)
+
+## 5.3.0-rc1 (2026-04-22)
+
+### Feat
+
+- **api/entities**: Add mentions endpoint (reverse percolator)
+- **entities_api**: Add percolation endpoint
+- **entities_api**: Sketch out message threads endpoint
+
+### Fix
+
+- formatting
+- **query/threads**: Get the props we need
+- **api/entities**: Fix thread traversal, add preview snippets
+- manual delimiter selection, use source file as base
+
+### Refactor
+
+- Refactor thread endpoint to return full tree
+
+## 5.2.1 (2026-04-13)
+
+### Fix
+
+- link
+
+## 5.2.1-rc5 (2026-04-08)
+
+## 5.2.1-rc4 (2026-04-08)
+
+### Fix
+
+- **entities_api/translate**: Properly guard source language
+
+## 5.2.1-rc3 (2026-04-07)
+
+## 5.2.1-rc2 (2026-04-07)
+
+### Fix
+
+- **entities_api/translate**: Fix language lookup
+
+## 5.2.1-rc1 (2026-04-07)
+
+### Feat
+
+- **translations**: Select target language via UI
+
+### Fix
+
+- **logic/entities**: Should translate < 3 pages
+- **queues**: Properly pass through priority
+- **ui/HomeScreen**: Take care of the children
+
+## 5.2.0 (2026-03-11)
+
+### Fix
+
+- **xref**: Fix export
+- **model/collection**: Enforce new dataset name convention
+
+### Perf
+
+- **xref**: Only reindex what's necessary after xref
+
+## 5.2.0-rc19 (2026-03-11)
+
+## 5.2.0-rc18 (2026-03-10)
+
+### Feat
+
+- **HomeScreen**: Add HighlightTopics
+
+## 5.2.0-rc17 (2026-03-09)
+
+### Fix
+
+- **logic/entities**: Validate better
+- **query/xref**: Fix sort
+
+### Perf
+
+- **xref**: Only delete existing results if requested
+
+## 5.2.0-rc16 (2026-03-09)
+
+### Perf
+
+- **serializer**: Only add archive urls if needed
+- stdlib json -> orjson
+- **resolver**: Fix and improve entities cache usage
+
+## 5.2.0-rc15 (2026-03-08)
+
+### Feat
+
+- **search**: Add metrics aggregations to result
+- **EntityReferencesMode**: Make sortable
+
+### Fix
+
+- try to get that right
+
+## 5.2.0-rc14 (2026-03-07)
+
+### Fix
+
+- **query**: Fix NotificationsQuery sorting
+
+## 5.2.0-rc13 (2026-03-06)
+
+### Perf
+
+- **ui/queries**: MLT: Don't render highlights
+
+## 5.2.0-rc12 (2026-03-05)
+
+## 5.2.0-rc11 (2026-03-05)
+
+### Fix
+
+- well, really
+- **logic/entities**: Make should_translate work
+
+## 5.2.0-rc10 (2026-03-04)
+
+## 5.2.0-rc9 (2026-03-02)
+
+## 5.2.0-rc8 (2026-03-02)
+
+### Perf
+
+- **serializer**: Only check for processing and triggers if needed
+
+## 5.2.0-rc7 (2026-02-27)
+
+### Feat
+
+- Trace translation status for frontend
+
+## 5.2.0-rc6 (2026-02-25)
+
+### Fix
+
+- **queue/ingest**: Ensure to preserve all doc metadata
+
+## 5.2.0-rc5 (2026-02-25)
+
+## 5.2.0-rc4 (2026-02-25)
+
+### Fix
+
+- **index/collections**: Don't count too many things
+- **logic/entities**: Fix should_translate check
+
+## 5.2.0-rc3 (2026-02-23)
+
+## 5.2.0-rc2 (2026-02-23)
+
+### Feat
+
+- Add processing endpoints to frontend serialization
+- **api/entities**: Add processing trigger endpoints
+
+### Fix
+
+- **ui/EntityImage**: Properly catch no id
+- **ui/AdvancedSearch**: Adopt proximity/fuzzynes to ES caps
+
+## 5.2.0-rc1 (2026-02-19)
+
+### Feat
+
+- **model**: Mark collection as externally managed
+- **views/entities**: Add ingest trigger
+- **xref**: Add nomenklatura algorithms
+- **xref**: Add nomenklatura algorithms
+
+### Fix
+
+- Re-enable custom columns in search result views
+
+### Refactor
+
+- **discover, facet**: Adapt sampled aggregations if any
+- **ui**: Get included columns from url hash instead of localStorage
+- Refactor local dev setup and docker multi-stages
+
+## 5.1.0 (2025-12-19)
+
+## 5.1.0-rc12 (2025-12-17)
+
+## 5.1.0-rc11 (2025-12-16)
+
+## 5.1.0-rc10 (2025-12-16)
+
+### Feat
+
+- **cli**: Re-ingest files from a list of ids
+
+### Fix
+
+- **cli**: upsi
+- **procrastinate**: Fix pass through priority kwarg
+
+## 5.1.0-rc9 (2025-11-24)
+
+### Fix
+
+- ValueEntity -> EntityProxy
+- **cli**: Fix validate-foreign-ids command failure
+- **docs**: Add missing worker queue
+
+### Refactor
+
+- Rename get_entity util function
+
+## 5.1.0-rc8 (2025-11-07)
+
+### Feat
+
+- **search**: Optionally match on synonyms
+
+### Fix
+
+- **ui/DateFacet**: Fix potentially broken timestamp labels
+
+## 5.1.0-rc7 (2025-11-05)
+
+### Fix
+
+- upsi
+
+## 5.1.0-rc6 (2025-11-04)
+
+## 5.1.0-rc5 (2025-11-04)
+
+### Feat
+
+- **cli**: Add reindex-entity command
+
+### Fix
+
+- **logic/collections**: Don't count too much for status
+- **cli/reindex**: Properly parse human dates
+
+### Perf
+
+- **ui/queries**: Exclude properties in more places
+- Exclude properties from search query response
+
+## 5.1.0-rc4 (2025-10-30)
+
+## 5.1.0-rc3 (2025-10-30)
+
+### Feat
+
+- **cli**: Add aggregate-model command, log instead of print
+- **reindex**: Reindex selected schemata
+- **cli**: Re-ingest document by id
+
+### Fix
+
+- use openaleph-procrastinate@git fixed pool
+
+### Perf
+
+- **cli/reindex**: Add optional timestamp range
+- **injdex-diff**: Use streaming pointer merge
+
+## 5.1.0-rc2 (2025-10-20)
+
+### Fix
+
+- **index**: Enforce namespacing
+- incorrect preview logic for non-pages documents
+- **cli**: Explicitly set model flag
+
+### Perf
+
+- **tasks/reindex**: Queue batches by default
+- **reindex**: Make re-do of mappings optional
+- **logic/collections**: Reindex in parallel batches
+- **reindex**: Optionally skip model aggregation
+- **collections**: Get batched aggregator ids for diff
+
+## 5.1.0-rc1 (2025-10-13)
+
+### Feat
+
+- **manage**: Add index diff reporting & fixing
+- **tagging**: Add tag logic to UI
+- **collections**: Add taggable field to model, api and ui
+- **model**: Add tag table
+
+### Fix
+
+- **mappings**: Make sure they survive reindexing as well
+- **tags**: Make tags survive reindexing
+- **xref**: Disable concurrency for xref indexer
+- **logic/discover**: Avoid auth db call
+- **collections_api**: Fix discovery compute if not in cache
+- **tasks**: Add management queue to job cleanup
+- **entities_api/similar**: Disable score cutoff to not confuse frontend
+- **logic/expand**: Always group by schema/prop
+- **entitysets_api**: Pass through auth obj correctly to parser
+- **logic/expand**: Fix _counted_msearch for multi-schema indexes
+- fallbacks in compose file
+- env var
+- **tasks**: Add management queue to job cleanup
+
+### Refactor
+
+- **reingest**: Flush by default
+- Fix model imports to avoid circular imports
+
+## 5.0.2 (2025-09-09)
+
+## 5.0.1 (2025-09-04)
+
+### Feat
+
+- **cli**: Add cancel-all command
+
+### Fix
+
+- **ui/EntityMap**: Make lodash globally available for maplibre-gl
+
+### Perf
+
+- **procrastinate**: Add periodic job cleanup
+
+## 5.0.0 (2025-09-01)
+
+### Fix
+
+- page result preview for second search bar searches
+- broken page links on preview
+- Fix collection foreign_id to valid dataset name
+- Something is wrong here
+- TMP install ftm from fix branch
+- **procrastinate/util**: Find more collections
+
+## 5.0.0-rc11 (2025-09-01)
+
+### Feat
+
+- **ui**: Add CollectionDiscoveryMode to investigation views
+
+### Fix
+
+- **logic/discover**: Filter by collection_id
+
+## 5.0.0-rc10 (2025-08-31)
+
+## 5.0.0-rc9 (2025-08-31)
+
+### Feat
+
+- Dataset terms discovery
+- More like this document similarity endpoint
+
+### Fix
+
+- Add filters to serialized result to be able to filter the same from sub frontend calls
+
+## 5.0.0-rc8 (2025-08-29)
+
+## 5.0.0-rc7 (2025-08-28)
+
+### Feat
+
+- Add significant terms aggregation to user search
+
+### Fix
+
+- broken doc links
+
+### Refactor
+
+- model.get_proxy -> get_entity_proxy for ValueEntity
+
+### Perf
+
+- Reduce xref time by 50%
+
+## 5.0.0-rc6 (2025-08-28)
+
+### Refactor
+
+- openaleph-search
+
+## 5.0.0-rc5 (2025-08-18)
+
+### Fix
+
+- **docker**: Remove procrastinate init in entrypoint
+
+## 5.0.0-rc4 (2025-08-18)
+
+### Fix
+
+- **index/util**: Add a partial date format seen in the wild
+- **ui/TextViewer**: Show error if no `bodyText` available
+- cancel_collection -> queue_cancel_collection
+
+### Refactor
+
+- Refactor status screen for procrastinate
+
+## 5.0.0-rc3 (2025-08-14)
+
+### Perf
+
+- **tasks**: Make cancel dataset an async deferred job
+
+## 5.0.0-rc2 (2025-08-11)
+
+### Feat
+
+- **tasks**: Add hourly stalled job retries
+
+### Fix
+
+- Fix collection processing status for detail view
+- **queues**: Avoid circular imports
+- **api/status**: Only show dataset if it is doing something
+
+### Refactor
+
+- cancel_queue -> cancel_collection, Tweaks
+- Consolidate queues, add dataset status lookup, fix prometheus
+
+### Perf
+
+- **tasks**: Retry stalled more often
+
+## 5.0.0rc1 (2025-08-03)
+
+### Feat
+
+- Connect aleph with procrastinated ingest-file
+- Connect aleph with procrastinated ingest-file
+
+### Fix
+
+- **queues**: Ensure sync app
+- Properly use aleph procrastinate app to defer during test runtime
+- **tasks**: Properly use aleph context for procrastinate tasks
+- upsi
+- **tasks**: Properly use aleph context for procrastinate tasks
+- upsi
+
+### Refactor
+
+- Restructure procrastinate tasks and queues for testing
+
+## 3.19.0 (2025-07-19)
+
+### Fix
+
+- **index/entities**: Add geopoint for all schemata with geopoints
+- Fix version string in api app metadata
+- image tags in doc
+
+## 3.18.6 (2025-07-07)
+
+## 3.18.5 (2025-05-21)
+
+## 3.18.4 (2025-05-21)
+
+### Feat
+
+- Expose contains_ai properties to ui and make editable
+- Display remote profile images for Entities
+
+### Fix
+
+- **components/EntityImage**: Reset image on error
+
+## 3.18.3 (2025-05-20)
+
+## 3.18.1 (2025-05-13)
+
+## 3.18.0 (2025-05-13)
+
+### Feat
+
+- **ui**: Add EntitiesNearbyMode
+- Add geo distance query and api endpoint
+- Add `geo_point` field to Address index
+- Display a map for AddressEntities
+
+### Fix
+
+- maybe this
+- hrmpf
+- damn
+- **ui**: Fix nginx.conf for docker build
+
+## 3.17.0-02 (2024-11-12)
+
+### Fix
+
+- **bump2version**: Remove unused setup.py file
+
+## 3.17.0 (2024-05-27)
+
+## 3.17.0-rc2 (2024-05-26)
+
+## 3.17.0-rc1 (2024-05-23)
+
+### Feat
+
+- Keep Dependabot versions in sync
+
+## 3.15.6 (2024-04-18)
+
+## 3.15.6-rc1 (2024-04-18)
+
+### Feat
+
+- Keep Dependabot versions in sync
+
+## 3.15.5 (2024-01-22)
+
+## 3.15.5-rc3 (2024-01-22)
+
+## 3.14.3 (2023-06-26)
+
+## 3.14.3-rc1 (2023-06-26)
+
+## 3.14.2 (2023-06-20)
+
+## 3.14.2-rc5 (2023-05-16)
+
+## 3.14.2-rc4 (2023-05-12)
+
+## 3.14.2-rc3 (2023-05-12)
+
+## 3.14.2-rc2 (2023-05-12)
+
+## 3.14.2-rc1 (2023-05-11)
+
+## 3.15.1 (2023-09-08)
+
+## 3.15.1-rc2 (2023-07-25)
+
+## 3.15.1-rc1 (2023-07-13)
+
+## 3.15.4-rc1 (2023-10-31)
+
+## 3.15.3 (2023-10-18)
+
+## 3.15.3-rc1 (2023-10-18)
+
+## 3.15.2 (2023-10-18)
+
+## 3.15.2-rc2 (2023-09-20)
+
+## 3.15.2-rc1 (2023-09-13)
+
+## 3.14.1-rc17 (2023-05-04)
+
+## 3.14.1-rc16 (2023-05-03)
+
+## 3.14.1-rc15 (2023-05-03)
+
+## 3.14.1-rc14 (2023-05-03)
+
+## 3.14.1-rc13 (2023-05-03)
+
+## 3.14.1-rc12 (2023-05-03)
+
+## 3.14.1-rc11 (2023-05-03)
+
+## 3.14.1-rc10 (2023-05-01)
+
+## 3.14.1-rc9 (2023-04-28)
+
+## 3.14.1-rc8 (2023-04-28)
+
+## 3.14.0 (2023-04-12)
+
+## 3.14.0-rc11 (2023-03-30)
+
+## 3.14.0-rc10 (2023-03-30)
+
+## 3.14.0-rc9 (2023-03-29)
+
+## 3.14.0-rc8 (2023-03-29)
+
+## 3.14.0-rc7 (2023-03-29)
+
+## 3.14.0-rc6 (2023-03-24)
+
+## 3.14.0-rc5 (2023-03-21)
+
+## 3.14.0-rc4 (2023-03-20)
+
+## 3.14.0-rc3 (2023-03-09)
+
+## 3.14.0-rc2 (2023-03-09)
+
+## 3.14.0-rc1 (2023-03-07)
+
+## 3.13.1-rc2 (2022-12-26)
+
+## 3.13.1-rc1 (2022-12-12)
+
+## 3.13.0 (2022-11-21)
+
+## 3.13.0-rc1 (2022-11-09)
+
+## 3.12.7 (2022-10-11)
+
+## 3.12.7-rc4 (2022-10-07)
 
 ## 3.12.7-rc3 (2022-10-05)
 
-- Reverted the updates to authlib which caused oauth functionality to fail in Aleph
-
 ## 3.12.7-rc2 (2022-10-04)
-
-- Removed debugging code form some parts of the UI and improved linting to check for these things in the future
-- Fixed an issue that was preventing Aleph from upgrading internally at OCCRP
-- Added CHANGELOG notes
 
 ## 3.12.7-rc1 (2022-10-03)
 
-- Numerous library upgrades
-- Updated to react-ftm v2.6.8, this release contains some small bugfixes and accessibility improvements
-- Fixed a small QoL issue where the button for hiding the left hand menu was hidden most of the time
-- Made some changes to improve the highlighting in search results. Specifically we now display highlighted results within the raw text documents.
-- Implemented a new way for handling status messages and displaying these to your users
-- Updates details for contacting OCCRP
-- Updated the way in which we approach custom settings in Aleph. There is now a mechanism for setting these via environment variables.
-
 ## 3.12.6 (2022-07-25)
 
-- Develop QoL updates. Introduced prettier and eslint builds for github. Update code to meet new standards. Introduced the concept of RC versions for Aleph. Introduced Feature and Bugfix forms for easier issue creation. Bumped numerous libraries.
+## 3.12.6-rc1 (2022-07-19)
 
-- Fixed bug where you could hit an infinite scroll if the API returned inconsistent results.
+## 3.12.5-rc1 (2022-07-19)
 
 ## 3.12.4 (2022-06-13)
 
-- The histogram feature used for dates now allows you to zoom in and out to get a better view of the dates that are important to you. Note that histograms aren't yet great with vague dates (January 2021, 1984) so dates with no day or month will default to the first day of the month, year.
-- Update pyjwt requirement from <2.4.0,>=2.0.1 to >=2.0.1,<2.5.0
-- Bump react-ftm
-- Bump followthemoney from 2.9.4 to 2.9.5
-- Bump @formatjs/intl-relativetimeformat from 10.0.1 to 11.0.1
-- Bump followthemoney from 2.9.3 to 2.9.4
-- Bump @alephdata/followthemoney from 2.9.3 to 2.9.4 in /ui
-- Bump alembic from 1.7.7 to 1.8.0 (#2296)
-- Bump jsonschema from 4.5.1 to 4.6.0 (#2300)
-- Bump sqlalchemy from 1.4.36 to 1.4.37 (#2297)
-
 ## 3.12.3 (2022-06-01)
-
-- Fixed issue with Network diagrams where creating a Trip would cause the diagram to break
-- Fixed an issue where we were not concatenating error messages for the same path
-- Numerous library version bumps
 
 ## 3.12.2 (2022-03-28)
 
-- The Aleph UI is now available in French.
-- Fix search handler on Aleph homescreen
-- Upgrade followthemoney to 2.8.5
-- Upgrade followthemoney to 2.8.4 in UI
-- Upgrade alembic to 1.7.7
-- Upgrade urllib to 1.26.9
-- Upgrade sqlalchemy to 1.4.32
-- Upgrade normality to 2.3.1
-- Upgrade servicelayer to 1.19.0
-- Upgrade flask to 2.0.3
-
 ## 3.12.1 (2022-02-15)
-
-- Fix bugs introduced in 3.12.0 ([#2115](https://github.com/alephdata/aleph/pull/2115), [#2112](https://github.com/alephdata/aleph/pull/2112))
 
 ## 3.12.0 (2022-02-02)
 
-{% hint style="warning" %}
-This release of Aleph introduced a couple of bugs that could make an Aleph instance unusable. Please skip this version in favour of newer Aleph versions.
-{% endhint %}
+## 3.11.1 (2021-10-20)
 
-- New followthemoney-compare ML model for xref [(#1818)](https://github.com/alephdata/aleph/pull/1818)
-- UI tweaks for timelines. Timelines are no longer behind tester flag; now available to everyone.
-- Users without write-access can see a read-only view of a dataset's source documents hierarchy
-- Fix Google OAuth integration issue [(#2062)](https://github.com/alephdata/aleph/pull/2062)
-- Upgrade to Elasticsearch 7.16.1 [(#2080)](https://github.com/alephdata/aleph/pull/2080)
-- Dependency upgrades and bug fixes
-- Upgrade ingest-file and convert-document to 3.16.1
-  - Includes bug fix for PST mailbox processing [(ingest-file#197)](https://github.com/alephdata/ingest-file/pull/197)
-  - Support for OCR in Khmer language [(ingest-file#194)](https://github.com/alephdata/ingest-file/pull/194)
+### Fix
 
-## 3.11.1
+- document upload
 
-- Dependency upgrades and bug fixes
+## 3.11.0 (2021-08-25)
 
-## 3.11.0
+## 3.10.5 (2021-06-28)
 
-- Allows users to configure custom facets for entity search screens - supports both type group facets (names, file types, addresses, etc.) as well as property facets.
-- Allows users to configure the columns in the search results screen
-- Adds NER support for Norwegian, Dutch and Danish languages
-- Dependency upgrades and bug fixes
+## 3.10.4 (2021-06-08)
 
-## 3.10.5
+## 3.10.3 (2021-06-08)
 
-- Stability and UX improvement in processing of mentions in large PDF files
-- Dependency upgrades
-- Logging improvement in ingest-file for better debugging of configuration issues
+## 3.10.2 (2021-05-25)
 
-## 3.10.4
+## 3.10.1 (2021-05-07)
 
-- Dependency upgrades
+## 3.10.0 (2021-04-21)
 
-## 3.10.2
+## 3.9.13 (2021-04-01)
 
-- Build support for arm64 so that Aleph can run on the new M1 Macbooks
-- New article viewer UI to show FtM Article entities
-- Dependency upgrades
+## 3.9.12 (2021-03-05)
 
-## 3.10.1
+### Fix
 
-- **TESTING:** New timeline editor for investigations, allows users to create and browse events.
-- Bug fixes and dependency upgrades.
+- network diagram import
 
-## 3.10.0
+## 3.9.11 (2021-02-10)
 
-- Fixed a bug in the tokenisation of the search index that dropped numbers from being made searchable. This has been fixed, but it only applies to collections (re-)indexed after this release.
-- Improved scoring in cross-references based on a regression model derived from user judgements. Also tuned the way Aleph compares properties in the "Mentions" tab of documents etc.
-- For Outlook email files (.msg), the RTF variant of the body will now be indexed in the form of an attachment to the message, titled `body.rtf`
+## 3.9.10 (2021-01-25)
 
-## 3.9.10
+### Fix
 
-- Inline the helm chart into the Aleph repository, it's now shipped with the main application. This requires updating your helm configuration if you've been using the previous charts.
-- Loads of bug fixes for small UI issues.
+- versions; change to 3.9.9
 
-## 3.9.9
+## 3.9.9 (2021-01-12)
 
-- Re-design the Investigation UI for a UX that involves guiding the user through some common actions.
-- Refactor much of the state handling in the React app.
-- Bug fixes on ingestors.
-- Allow entities in one collection to reference those in another.
+## 3.9.8 (2020-12-19)
 
-## 3.9.8
+### Fix
 
-- Re-name personal datasets to "Investigations" in the UI
-- Introduce user interfaces for profiles, an interactive way to de-duplicate data. Fix various bugs in profile logic in the backend.
-- Get rid of the global scoped search, show separate search bars closer to the subject of the search in the user interface.
-- Introduce structured logging of JSON objects in Stackdriver.
-- Polish data loading in the user interface and de-bug various features.
+- pairwise bug
 
-## 3.9.7
+## 3.9.7 (2020-12-05)
 
-- Work on Arabic/RTL i18n, nested directionality.
+## 3.9.6 (2020-11-28)
 
-## 3.9.6
+### Fix
 
-- Debug OIDC logout
-- Pairwise judgement API to replace xref decisions API.
+- deleteEntityDialog passing entity instead of id to delete action
 
-## 3.9.5
+## 3.9.5 (2020-11-14)
 
-{% hint style="warning" %}
-In this version, the **OAuth configuration was changed in potentially breaking ways**. Please read the instructions below for how to adapt your deployment.
-{% endhint %}
+### Fix
 
-Aleph 3.9.5 uses [OpenID Connect](https://openid.net/connect/) to largely automate the configuration of delegated login. Previous versions of Aleph configured an OAuth2 client explicitly, which also required coding custom handlers for each OAuth provider. The new system also addresses a number of potential security issues.
+- for entitySet id not being passed in mapping editor add entity set callback
 
-Unfortunately, the transition requires some incompatible changes:
+## 3.9.4 (2020-10-21)
 
-- You now need to configure a `ALEPH_OAUTH_METADATA_URL` to set an endpoint used by OIDC to self-configure.
-  - Examples of valid metadata URLs for services like Google, Azure, Amazing Cognito and Keycloak can be found in the file `aleph.env.tmpl`.
-  - The existing options `ALEPH_OAUTH_BASE_URL`, `ALEPH_OAUTH_TOKEN_URL` and `ALEPH_OAUTH_AUTHORIZE_URL` are no longer needed.
-  - `ALEPH_OAUTH_HANDLER` and `ALEPH_OAUTH_SCOPE` are now optional.
-- The database IDs generated for users and **groups will be different**. For users, the ID should be re-written the first time a user logs in after the upgrade. Groups, on the other hand, may require a SQL intervention to adapt their IDs. For example, with a Keycloak provider, the change would be:`UPDATE role SET foreign_id = REPLACE(foreign_id, 'kc:', 'group:') WHERE type = 'group';`
+## 3.9.3 (2020-10-07)
 
-Beyond these breaking changes, some other differences are notable:
+## 3.9.2 (2020-09-26)
 
-- Logging out of Aleph will now also log a user out of the OAuth provider, where supported (e.g. Keycloak, Azure).
-- If a user is blocked or deleted while using the site, their session will be disabled by the worker backend within an hour. (This can be forced by running `aleph update`)
+## 3.9.1 (2020-09-18)
 
-Changes unrelated to OAuth:
+## 3.9.0 (2020-09-01)
 
-- EntitySets no longer contain an `entities` array of all their members. Use the sub-resource `/entitysets/x/entities` instead.
-- Multiple bug fixes in UI related to i18n.
+## 3.8.9 (2020-08-03)
 
-## 3.9.4
+## 3.8.8 (2020-07-22)
 
-- Move file ingestor service `ingest-file` to its own repository to decouple versioning and CI/CD.
+## 3.8.7 (2020-07-17)
 
-## 3.9.3
+### Fix
 
-- Show transliterated names of non-latin entities in the user interface.
-- Refactor query serialisation, remove in-database query log.
-- Fix out of memory errors in cross-reference
-- Extensive bug fixes in mapping UI
+- table viewer to always be ltr
 
-## 3.9.1
+## 3.8.6 (2020-07-13)
 
-- Data exports feature to let users make offline data exports for searches and cross-reference
-- New home page, based on the stupid CMS we introduced for the about section.
-- Ability to map entities into lists via the UI and alephclient.
-- Tons of bug fixes in UI and backend.
+## 3.8.5 (2020-07-06)
 
-## 3.9.0
+## 3.8.4 (2020-07-01)
 
-- UI for managing lists of entities within a dataset. This lets you make sub-sets of a dataset, e.g. "The Family", "Lawyers" or "Core companies".
-- Ability to cross-reference a collection of documents against structured data collections using `Mention` schema stubs. Requires dataset reingest before it takes effect.
-- New internationalisation mechanism for the React bits, using JSON-formatted translation files.
+## 3.8.3 (2020-06-29)
 
-## 3.8.9
+## 3.8.2 (2020-06-23)
 
-- Move the linkages API ("god entities" / record linkage) to use entity sets instead of its own database model.
-- Remove soft-deletion for some model types (permissions, entities, alerts, mappings).
+## 3.8.1 (2020-06-16)
 
-{% hint style="danger" %}
-Aleph 3.8.9 combines all database migrations before Aleph 3.2 into a single version. If you want to upgrade from an Aleph older than 3.2, we recommend you move via 3.8.0, upgrade to that version, before migrating across this version.
-{% endhint %}
+## 3.8.0 (2020-06-10)
 
-## 3.8.6
+## 3.7.3 (2020-05-26)
 
-- Date histogram facet and filtering tool on search results.
-- Added example code for how to [add text processors](adding-text-processors.md) to Aleph.
-- Re-worked collection stats caching to avoid super slow requests when no cache is present.
-- Tons of bug fixes.
+## 3.7.2 (2020-05-13)
 
-## 3.8.5
+### Fix
 
-- Introduce EntitySets, as user-curated sets of ... entities! All diagrams are now entitysets, as will be timelines and bookmarks.
+- up icons
 
-## 3.8.3
+## 3.7.1 (2020-04-30)
 
-- Refactor queue and processing code for the Aleph worker.
+## 3.7.0 (2020-04-20)
 
-## 3.8.1
+## 3.6.4 (2020-04-07)
 
-- "Expand node" support in network diagrams pulls relevant connections from the backend and shows them to the user while browsing a network diagram.
-- Correctly handle the use of multi-threading when using Google Cloud Storage Python client libraries.
+### Fix
 
-## 3.8.0
+- test
 
-- We've re-worked the way entities are aggregated before they are being loaded into the search index. This was required because Aleph is become more interactive and needs to handle non-bulk operations better. It also improves metadata handling, like which user uploaded a document, or when an entity was last updated. Aleph will now always keep a full record of the entities in the SQL database, whichever way they are submitted. To this end, we've migrated from `balkhash` to `followthemoney-store` (i.e. balkhash 2.0). This will start to apply to existing collections when they are re-ingested or re-indexed.
-- Aleph has two new APIs for doing a collection `reingest` and `reindex`. The existing `process` collection API is gone. `alephclient` now supports running `reingest`, `reindex`, and `delete` on a collection.
-- Operators can expedite the rollout of the new backend by running `aleph reingest-casefiles` and `aleph reindex-casefiles` to re-process all existing personal datasets.
-- Numerous UI fixes make the table editor and network diagrams much more smooth.
+## 3.6.3 (2020-03-30)
 
-## 3.7.2
+## 3.6.2 (2020-03-21)
 
-- We've introduced a table editor in the user interface for manually editing entities in personal datasets.
+## 3.6.0 (2020-03-15)
 
-## 3.7.0
+## 3.5.1 (2020-02-24)
 
-- A graph expand API for entities returns all entities adjacent to an entity for network-based exploration of the data.
+## 3.5.0 (2020-02-07)
 
-## 3.6.4
+## 3.4.9 (2020-02-06)
 
-- **Linkages**, a new data model. A linkage is essentially an annotation on an entity saying it is the same as some other entities (in other datasets). This would, for example, let you group together all mentions of a politician into a single profile. Linkages are currently created via the Xref UI, which now has a ‘review mode’.
-- In the future, profiles (ie. the composite of many linkages) will start showing up in the UI in different places, to introduce an increasingly stronger notion of data integration. Because linkages are based on a reporter’s judgement, they belong to either a) them, or b) a group of users — so they are always a bit contextualised, not fully public.
-- Our hope is also that the data collected via linkages will provide training material for a machine learning-based approach to cross-referencing.
+## 3.4.8 (2020-02-06)
 
-## 3.6.3
+## 3.4.7 (2020-02-05)
 
-- Users who employ OAuth may need to change their settings to define a `ALEPH_OAUTH_HANDLER` in their `aleph.env` . By default, the following handlers are supported: `google`, `keycloak`, `azure`.
+## 3.4.6 (2020-01-31)
 
-## 3.5.0
+## 3.4.5 (2020-01-27)
 
-- Run VIS2 / [Network diagrams](../guide/building-out-your-investigation/network-diagrams.md) on Aleph as a testing feature.
+## 3.4.4 (2020-01-19)
 
-## 3.4.9
+## 3.4.3 (2020-01-07)
 
-- Two SECURITY ISSUES in the software: one that would let an attacker enumerate registered users, and the other could be exploited for XSS with a forged document. They were discovered by two friendly hackers from blbec.online who kindly reported them to us.
+## 3.4.2 (2019-12-11)
 
-## 3.4.0
+## 3.4.1 (2019-12-05)
 
-- The **mapping UI**. Prototyped by [@Felix Ebert](https://alephdata.slack.com/team/UE32DAC4S), [@Kirk](https://alephdata.slack.com/team/UL1AWH89X) and [@sunu](https://alephdata.slack.com/team/UE1EFLX5K) have done great work on this. The idea is that for a simple CSV file you can just upload it, and use the UI to map it into entities that you can cross-reference. It’s really simple to use and useful.
-- `synonames`. This is an extension to our install of ElasticSearch that allows us to expand names into cultural transliterations. So for example doing a search for `Christoph` will now also search `Кристоф`, even though they aren’t literally the same names. This should increase recall for cross-cultural queries. The whole thing was a project from [@Aparna](https://alephdata.slack.com/team/UML9VA9K5), generating these aliases from Wikidata entries.
-- These changes come alongside a lot of UI and backend polishing, so things should be much more smooth all around.
+## 3.4.0 (2019-12-02)
 
-## 3.0.0
+## 3.3.8 (2019-11-22)
 
-The goal of `aleph` 3.0.0 is to harmonise the handling of data inside the index. Instead of having different formats and mappings for documents, entities, table rows and document pages, there is now just one type of index object: an entity.
+### Fix
 
-This means that document-based data is now completely 'translated' to the `followthemoney` ontology used by `aleph` (meaning that in theory, each page of a document and each row of a table is now a node in the object graph of the `aleph` platform).
+- oauth
 
-### Upgrading
+## 3.3.7 (2019-11-20)
 
-In order to accomplish this, a complete re-index is required in all cases. The recommended path of migrating from a 2.x.x installation is this set of commands in an aleph container shell (`make shell`):
+### Fix
 
-```bash
-# Re-create the indexes:
-aleph resetindex
-# Apply a database schema change:
-aleph upgrade
-# Re-index collections and documents:
-aleph repair --entities
-```
+- tests
 
-Be advised that any data loaded via the entity mapping mechanism will need to be re-loaded after this. It is also worth noting that at OCCRP, we have now started generating mapped data via the `followthemoney` command-line tool, and are using `alephclient` to bulk-load the resulting stream of entities into the system. This has proven to be significantly quicker than the built-in mapping process.
+## 3.3.6 (2019-11-04)
 
-### Other changes
+## 3.3.5 (2019-11-03)
 
-- Settings `ALEPH_REDIS_URL` and `ALEPH_REDIS_EXPIRE` are now `REDIS_URL` and
+## 3.3.4 (2019-11-02)
 
-  `REDIS_EXPIRE`.
+### Fix
 
-- Variable `ALEPH_OCR_VISION_API` is now `OCR_VISION_API`, it will enable use of
+- arg parsing in mappings api
 
-  the Google Vision API for optical character recognition.
+## 3.3.3 (2019-10-30)
 
-- The `/api/2/collections/<id>/ingest` API now only accepts a single file, or
+## 3.3.2 (2019-10-08)
 
-  no file (which will create a folder). The response body contains only the ID
+## 3.3.1 (2019-10-03)
 
-  of the generated document. The status code on success is now 201, not 200.
+### Fix
+
+- for safari position fixed overflow issue on entity preview
+
+## 3.3.0 (2019-09-26)
+
+## 3.2.12 (2019-09-20)
+
+## 3.2.11 (2019-09-20)
+
+### Fix
+
+- tests
+
+## 3.2.10 (2019-09-10)
+
+## 3.2.9 (2019-08-29)
+
+## 3.2.8 (2019-08-21)
+
+## 3.2.7 (2019-08-01)
+
+## 3.2.5 (2019-07-16)
+
+### Fix
+
+- variable
+
+## 3.2.4 (2019-07-10)
+
+### Fix
+
+- variable
+
+## 3.2.3 (2019-07-05)
+
+### Fix
+
+- tests
+
+## 3.2.2 (2019-07-03)
+
+## 3.2.1 (2019-07-01)
+
+## 3.2.0 (2019-06-26)
+
+### Fix
+
+- for issue similar to https://github.com/strapi/strapi/issues/3476
+
+### Refactor
+
+- indexing code a bit
+
+## 3.1.3 (2019-06-06)
+
+## 3.1.2 (2019-05-06)
+
+## 3.1.1 (2019-04-24)
+
+## 3.1.0 (2019-04-23)
+
+## 3.0.3 (2019-03-23)
+
+## 3.0.2 (2019-03-13)
+
+## 3.0.1 (2019-03-11)
+
+## 3.0.0 (2019-03-07)
+
+## 2.3.6 (2019-02-10)
+
+## 2.3.5 (2019-01-18)
+
+## 2.3.4 (2019-01-10)
+
+## 2.3.3 (2019-01-10)
+
+## 2.3.2 (2018-12-27)
+
+## 2.3.1 (2018-12-21)
+
+## 2.3.0 (2018-12-07)
+
+## 2.2.3 (2018-11-07)
+
+## 2.2.2 (2018-10-31)
+
+### Fix
+
+- up none queries
+- graph argument
+
+## 2.2.1 (2018-10-17)
+
+### Fix
+
+- collection view default
+- up views menu mode logic
+- up pattern tests
+- up unit tests
+- erroneous call
+- authz issue in sitemap
+
+### Refactor
+
+- views menu logic
+
+## 2.1.5 (2018-08-15)
+
+### Fix
+
+- for tests
+
+### Refactor
+
+- import
+- query logging
+
+## 2.1.4 (2018-08-10)
+
+### Fix
+
+- up API executable
+- ui image names
+
+## 2.1.3 (2018-07-23)
+
+### Fix
+
+- asserted response codes
+- up tests
+- asserted response codes
+- up tests
+
+## 2.1.2 (2018-07-19)
+
+### Fix
+
+- some bugs in NER
+- import
+
+## 2.1.1 (2018-06-18)
+
+## 2.1.0 (2018-05-29)
+
+### Fix
+
+- load error for detached objects.
+- down command
+
+## 2.0.13 (2018-04-26)
+
+## 2.0.12 (2018-04-16)
+
+## 2.0.11 (2018-04-12)
+
+## 2.0.10 (2018-04-12)
+
+## 2.0.9 (2018-04-12)
+
+## 2.0.8 (2018-04-11)
+
+## 2.0.7 (2018-04-11)
+
+## 2.0.6 (2018-04-11)
+
+### Fix
+
+- travis sign-in to docker hub
+
+## 2.0.5 (2018-04-10)
+
+## 2.0.4 (2018-04-09)
+
+## 2.0.3 (2018-04-06)
+
+## 2.0.1 (2018-03-28)
+
+### Fix
+
+- variable name in collections editor.
+- forgotten injectIntl
+- polyglot fuckup
+- typo
+- up source filter names
+- up tests.
+- tests
+- tests
+- broken test
+- warnings
+- test
+- up fields with existing values.
+- ES usage of _all
+- bugs and tests.
+- up call to merge data
+- up facets test
+- xref tests
+- up endpoint name.
+- path arg
+- up a test
+- up filters a little more.
+- unquote on None errors
+- typo
+- record generation
+- lang support
+- dep
+- dep
+- up lead mapping
+- alerting
+- small JS syntax errors;
+- up entity autocomplete.
+- home page filters
+- more deps
+
+### Refactor
+
+- namedmultiselect into country.
+- excel generator a little, /cc @rhiaro
+- entities indexing.
+- similar entities API.
+
+## 1.1 (2016-11-21)
+
+### Fix
+
+- up local install settings (2)
+- up local install settings
+- tests
+- entities link
+- a little js issue.
+- check
+- DPI issue in OCR. This has resulted in horrible OCR outcomes
+- tests
+- up logging
+- up some copy
+- scheduled run
+- bug
+- handling of missing collections in API
+- double showing of entities.
+- migration.
+
+## 1.0 (2016-05-31)
+
+### Fix
+
+- graph bug
+- test
+- command-line for beat in docker-compose.yml
+- import
+- deps after extractors
+- imports
+- function call
+- up
+- alert manager link.
+- pdf url failures
+- ingest of tiffs, fixes #20
+- API
+- body check
+- table bug
+- json
+- table queries.
+- latinization in tables
+- stupid bugs
+- json serialization
+- dir crawler, tabular queries
+- import
+- analyzer bug
+- up the graph controller.

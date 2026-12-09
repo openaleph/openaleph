@@ -129,3 +129,24 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+  docs:
+    needs: docker-build-aleph
+    if: startsWith(github.ref, 'refs/tags/') && !contains(github.ref_name, 'rc')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install poetry
+        run: curl -sSL https://install.python-poetry.org | python3 -
+      - name: Install dependencies
+        run: poetry install --only dev --no-root
+      - name: Build and push docs
+        env:
+          PUTFS_API_KEY: ${{ secrets.PUTFS_API_KEY }}
+          PUTFS_API_SECRET: ${{ secrets.PUTFS_API_SECRET }}
+        run: poetry run make documentation
