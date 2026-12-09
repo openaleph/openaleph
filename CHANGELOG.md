@@ -1,12 +1,16 @@
-## Unreleased
+## 5.4.2-rc.0 (2026-12-09)
 
 ### Feat
 
+- **ci**: switch to commitizen, release workflow, changelog
 - **ui**: first_seen,last_seen,last_change in entity detail screen
 - use sentry integration via anystore
 
 ### Fix
 
+- **deps**: openaleph-search from git for new properties, really
+- **ui**: keep field range queries as one term in advanced search parsing
+- **deps**: openaleph-search from git for new properties
 - **resolver**: cap inlined entities
 
 ## 5.4.1 (2026-11-27)
