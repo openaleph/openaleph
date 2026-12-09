@@ -12,12 +12,12 @@ license = "MIT"
 readme = "README.md"
 requires-python = ">=3.12,<3.15"
 dependencies = [
-    "anystore[http,putfs,s3] (>=1.5.8,<2.0.0)",
+    "anystore[http,putfs,s3] (>=1.7.1,<2.0.0)",
     "followthemoney (>=4.11.3,<5.0.0)",
     "openaleph-search (>=5.4.0,<6.0.0)",
-    "openaleph-procrastinate @ git+https://github.com/openaleph/openaleph-procrastinate.git",
+    "openaleph-procrastinate @ git+https://github.com/openaleph/openaleph-procrastinate",
     "ftmq[postgres] (>=5.3.3,<6.0.0)",
-    "ftm-lakehouse (>=0.10.3,<0.11.0)",
+    "ftm-lakehouse[postgres] (>=0.11.3,<0.12.0)",
     "nomenklatura (>=4.17.6,<5.0.0)",
     "normality (>=3.1.0,<4.0.0)",
     "pydantic (>=2.10.6,<3.0.0)",

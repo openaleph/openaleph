@@ -398,13 +398,15 @@ trio = ["trio (>=0.32.0)"]
 
 [[package]]
 name = "anystore"
-version = "1.5.8"
+version = "1.7.1"
 description = "Store and cache things anywhere"
 optional = false
-python-versions = ">=3.11,<3.16"
+python-versions = "<3.16,>=3.11"
 groups = ["main"]
-files = []
-develop = false
+files = [
+    {file = "anystore-1.7.1-py3-none-any.whl", hash = "sha256:6347d794ee370faa49ffe24e7335d2b73b6150c0ec04a5290d3a1339bec749c9"},
+    {file = "anystore-1.7.1.tar.gz", hash = "sha256:a70af1499870ecd36947c20aaf59ffde30aba9448f18c6789d79061a13a0f737"},
+]
 
 [package.dependencies]
 "backports.zstd" = {version = "*", markers = "python_version < \"3.14\""}
@@ -413,20 +415,20 @@ cloudpickle = ">=3.1.3,<4.0.0"
 dateparser = ">=1.5.1,<2.0.0"
 fsspec = [
     {version = ">2023.10,<2027"},
-    {version = ">2023.10,<2027", extras = ["http"], optional = true},
+    {version = ">2023.10,<2027", extras = ["http"], optional = true, markers = "extra == \"http\""},
 ]
 imohash = ">=1.1.0,<2.0.0"
 orjson = ">=3.12.0,<4.0.0"
-putfs = {version = ">=0.6.3,<0.7.0", optional = true}
+putfs = {version = ">=0.6.3,<0.7.0", optional = true, markers = "extra == \"putfs\""}
 pyaml = ">=26.7.0,<27.0.0"
 pydantic = ">=2.14.4,<3.0.0"
 pydantic-settings = ">=2.16.3,<3.0.0"
 rich = ">=10.0.0,<16.0.0"
 rigour = ">=2.6.2,<3.0.0"
-s3fs = {version = ">2023.10,<2027", optional = true}
-sentry-sdk = {version = ">=3.0.0,<4.0.0", optional = true}
+s3fs = {version = ">2023.10,<2027", optional = true, markers = "extra == \"s3\""}
+sentry-sdk = {version = ">=3.0.0,<4.0.0", optional = true, markers = "extra == \"sentry\""}
 structlog = ">=22.0.0"
-typer = ">=0.29.2"
+typer = ">=0.29.3"
 uuid7 = ">=0.1.0,<0.2.0"
 
 [package.extras]
@@ -437,12 +439,6 @@ redis = ["fakeredis (>=2.37.1,<3.0.0)", "redis (>=8.1.0)"]
 s3 = ["s3fs (>2023.10,<2027)"]
 sentry = ["sentry-sdk (>=3.0.0,<4.0.0)"]
 sql = ["sqlalchemy (>=2.1.9,<3.0.0)"]
-
-[package.source]
-type = "git"
-url = "https://github.com/dataresearchcenter/anystore"
-reference = "feat/sentry"
-resolved_reference = "c496bf2db9be25ef7d5671e24be1e08666020980"
 
 [[package]]
 name = "apispec"
@@ -2253,27 +2249,27 @@ tqdm = ["tqdm"]
 
 [[package]]
 name = "ftm-lakehouse"
-version = "0.10.3"
+version = "0.11.3"
 description = "Data standard, storage and retrieval for structured and unstructured FollowTheMoney data"
 optional = false
 python-versions = "<3.15,>=3.12"
 groups = ["main"]
 files = [
-    {file = "ftm_lakehouse-0.10.3-py3-none-any.whl", hash = "sha256:88ccacd27659f072a8f31b0d4db9594fa816097eccf8720a91f92925485b1a8b"},
-    {file = "ftm_lakehouse-0.10.3.tar.gz", hash = "sha256:289192390a7221224c6ce6dabef8a9f2fc1f4d31097ff6c67925b9b5695a568f"},
+    {file = "ftm_lakehouse-0.11.3-py3-none-any.whl", hash = "sha256:8b233cfd81ab7fa9d2729e8f894dd706783b587721e0420cb16def5ec3b13226"},
+    {file = "ftm_lakehouse-0.11.3.tar.gz", hash = "sha256:2a86a73a643ffd9b5ff90465bba440c6f49794bb43a519991e99f811e4f2d091"},
 ]
 
 [package.dependencies]
 adbc-driver-postgresql = {version = ">=1.12.0,<2.0.0", optional = true, markers = "extra == \"postgres\""}
-anystore = ">=1.5.8,<2.0.0"
+anystore = {version = ">=1.7.1,<2.0.0", extras = ["sentry"]}
 followthemoney = ">=4.11.3,<5.0.0"
-ftmq = {version = ">=5.3.3,<6.0.0", extras = ["lake"]}
+ftmq = {version = ">=5.5.0,<6.0.0", extras = ["lake"]}
 httpx = ">=0.28.1,<0.29.0"
 psycopg = {version = ">=3.3.9,<4", extras = ["binary"], optional = true, markers = "extra == \"postgres\""}
 zfs-agent = ">=0.0.1,<0.0.2"
 
 [package.extras]
-api = ["aiohttp (!=4.0.0a0,!=4.0.0a1)", "fastapi (>=0.162.7,<0.163.0)", "granian (>=2.8.7,<3.0.0)", "putfs (>=0.6.3,<0.7.0)", "uvloop (>=0.23.0,<0.24.0)"]
+api = ["aiohttp (!=4.0.0a0,!=4.0.0a1)", "fastapi (>=0.165.1,<0.166.0)", "granian (>=2.8.7,<3.0.0)", "putfs (>=0.6.3,<0.7.0)", "uvloop (>=0.23.0,<0.24.0)"]
 azure = ["adlfs"]
 gcs = ["gcsfs (>2024.2.0)"]
 http = ["aiohttp (!=4.0.0a0,!=4.0.0a1)"]
@@ -2282,31 +2278,33 @@ s3 = ["s3fs (>2024.2.0)"]
 
 [[package]]
 name = "ftmq"
-version = "5.3.3"
+version = "5.5.0"
 description = "followthemoney query dsl and io helpers"
 optional = false
 python-versions = "<3.15,>=3.11"
 groups = ["main"]
 files = [
-    {file = "ftmq-5.3.3-py3-none-any.whl", hash = "sha256:3a1cfcde0335135844f08f0392123c918d37407f1dfee1520a896935bde8ecd1"},
-    {file = "ftmq-5.3.3.tar.gz", hash = "sha256:d4e741d44787de1c13aa9ad130c262e570a71aaf81997c438275613e0b714f05"},
+    {file = "ftmq-5.5.0-py3-none-any.whl", hash = "sha256:87090aeca0dfa564656676fffc550a516f112b6fe2b754aec29412bc9964445e"},
+    {file = "ftmq-5.5.0.tar.gz", hash = "sha256:55b80aa3704baae7df12843b3f56b273f32fc93dbdd57450d5ef3bc53f61605a"},
 ]
 
 [package.dependencies]
-anystore = ">=1.5.8,<2.0.0"
+anystore = ">=1.7.0,<2.0.0"
 deltalake = {version = ">=1.7.0,<2.0.0", optional = true, markers = "extra == \"lake\""}
 duckdb = {version = ">=1.5.6,<2.0.0", optional = true, markers = "extra == \"lake\""}
 followthemoney = ">=4.11.3,<5.0.0"
-nomenklatura = ">=4.18.0,<5.0.0"
+nomenklatura = ">=4.18.1,<5.0.0"
 normality = ">=3.1.0,<4.0.0"
+numpy = ">=2.4.6,<3.0.0"
 orjson = ">=3.10.18,<4.0.0"
 pandas = {version = ">=3.1.1,<4.0.0", optional = true, markers = "extra == \"lake\""}
 psycopg = {version = ">=3.3.9,<4.0.0", extras = ["pool"], optional = true, markers = "extra == \"postgres\""}
 pyarrow = {version = ">=26.0.1,<27.0.0", optional = true, markers = "extra == \"lake\""}
 pyrql = ">=0.7.11,<1.0.0"
-rigour = ">=2.6.2,<3.0.0"
+rigour = ">=2.6.3,<3.0.0"
+scipy = ">=1.17.1,<2.0.0"
 sqlalchemy = {version = ">=2.1.9,<3.0.0", optional = true, markers = "extra == \"postgres\""}
-typer = ">=0.29.2,<1"
+typer = ">=0.29.3,<1"
 
 [package.extras]
 api = ["fastapi (>=0.139.2,<0.140.0)", "granian (>=2.8.9,<3.0.0)"]
@@ -4482,11 +4480,11 @@ files = []
 develop = false
 
 [package.dependencies]
-anystore = {git = "https://github.com/dataresearchcenter/anystore", rev = "feat/sentry", extras = ["putfs", "s3", "sentry"]}
+anystore = {version = ">=1.7.0,<2.0.0", extras = ["putfs", "s3", "sentry"]}
 cachetools = "<6"
 followthemoney = ">=4.11.3,<5.0.0"
-ftm-lakehouse = {version = ">=0.10.2,<0.11.0", extras = ["postgres"]}
-ftmq = ">=5.3.3,<6.0.0"
+ftm-lakehouse = {version = ">=0.11.3,<0.12.0", extras = ["postgres"]}
+ftmq = ">=5.5.0,<6.0.0"
 openaleph-servicelayer = ">=1.25.0,<2.0.0"
 procrastinate = ">=3.12.0,<3.13.0"
 psycopg = ">=3.3.9,<4.0.0"
@@ -4496,9 +4494,9 @@ pydantic-settings = ">=2.16.3,<3.0.0"
 
 [package.source]
 type = "git"
-url = "https://github.com/openaleph/openaleph-procrastinate.git"
+url = "https://github.com/openaleph/openaleph-procrastinate"
 reference = "HEAD"
-resolved_reference = "bb50932a907c05d9fc4f8af419ba196e80516bbf"
+resolved_reference = "b6ddd1e330ac1fcb70ddf46435767a728433b781"
 
 [[package]]
 name = "openaleph-search"
@@ -7789,4 +7787,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "f5c8d5ab4a7848749c413afb6e833de164d75ea6a2b0e53d35a0b9ff219fbbc3"
+content-hash = "95a74e36308e5dda2be70ce3687fc2af9205a2453cee719886e1415ca3584419"
