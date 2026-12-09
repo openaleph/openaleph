@@ -4534,7 +4534,7 @@ pydantic-settings = ">=2.16.3,<3.0.0"
 
 [package.source]
 type = "git"
-url = "https://github.com/openaleph/openaleph-procrastinate.git"
+url = "https://github.com/openaleph/openaleph-procrastinate"
 reference = "HEAD"
 resolved_reference = "b6ddd1e330ac1fcb70ddf46435767a728433b781"
 
@@ -7478,14 +7478,14 @@ files = [
 
 [[package]]
 name = "virtualenv"
-version = "21.17.0"
+version = "21.17.1"
 description = "Virtual Python Environment builder"
 optional = false
 python-versions = ">=3.10"
 groups = ["dev"]
 files = [
-    {file = "virtualenv-21.17.0-py3-none-any.whl", hash = "sha256:3556e39823d66ebc10ee1bb9e946613b4cec6d0ebc9ee1faa094c266cdeb0143"},
-    {file = "virtualenv-21.17.0.tar.gz", hash = "sha256:8d3bca9909065800ebca3eb222c9dbebef2ab01d9512c18c0a995957e827d144"},
+    {file = "virtualenv-21.17.1-py3-none-any.whl", hash = "sha256:0be32e2cdd137f3691eba6c7fd830f3dfc9fd73418c1c0e893c18560790e22b3"},
+    {file = "virtualenv-21.17.1.tar.gz", hash = "sha256:e8a04a0e78bd20b30d4c240c7b67fdb763f3d0bb84bb6cf845666d47784e7754"},
 ]
 
 [package.dependencies]
@@ -7873,4 +7873,4 @@ files = [
 [metadata]
 lock-version = "2.1"
 python-versions = ">=3.12,<3.15"
-content-hash = "68d2dafe0331fcb185957afae76d7743649d347e606a4191ab1adf465185ec1f"
+content-hash = "225ecb606b31ade27b8f5de2a6282a3108f1beb8f19727aadd0ff3dd1634833b"
