@@ -214,6 +214,20 @@ class PermissionSerializer(Serializer):
 
 
 class EntitySerializer(Serializer):
+    def __init__(
+        self, nested: bool = False, detail_view: bool = False, dehydrate: bool = False
+    ) -> None:
+        super().__init__(nested=nested, detail_view=detail_view)
+        self.dehydrate = dehydrate
+
+    def resolve_inline(self, entity_id: str) -> dict[str, Any] | None:
+        """Entities inlined as property values are always dehydrated."""
+        data = resolver.get(request, Entity, entity_id)
+        if data is None:
+            return None
+        serializer = EntitySerializer(nested=True, dehydrate=True)
+        return serializer.serialize(dict(data))
+
     def collect(self, obj: dict[str, Any]) -> None:
         self.queue(Collection, obj.get("collection_id"))
         self.queue(Role, obj.get("role_id"))
@@ -233,11 +247,16 @@ class EntitySerializer(Serializer):
 
     def _serialize(self, obj):  # noqa: C901
         proxy = make_entity_proxy(dict(obj))
+        if self.dehydrate:
+            keep = {*proxy.schema.caption, *proxy.schema.featured}
+            for name in list(proxy.properties):
+                if name not in keep:
+                    proxy.pop(name)
         properties = {}
         for prop, value in proxy.itervalues():
             properties.setdefault(prop.name, [])
             if prop.type == registry.entity and not self.nested:
-                entity = self.resolve(Entity, value, EntitySerializer)
+                entity = self.resolve_inline(value)
                 if entity is not None:
                     entity["shallow"] = True
                     value = entity
