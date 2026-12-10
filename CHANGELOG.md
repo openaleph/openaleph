@@ -1,3 +1,9 @@
+## 5.4.2-rc.1 (2026-12-11)
+
+### Fix
+
+- **serializer**: dehydrate inlined property entities
+
 ## 5.4.2-rc.0 (2026-12-09)
 
 ### Feat
