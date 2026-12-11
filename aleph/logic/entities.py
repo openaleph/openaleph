@@ -1,7 +1,7 @@
 import logging
-from typing import Generator
+from typing import Any, Generator
 
-from banal import ensure_dict, is_mapping
+from banal import ensure_dict, ensure_list, is_mapping
 from flask_babel import gettext
 from followthemoney import EntityProxy, model
 from followthemoney.exc import InvalidData
@@ -11,6 +11,7 @@ from followthemoney.util import make_entity_id
 from openaleph_procrastinate.defer import tasks
 from openaleph_search.index import entities as index
 
+from aleph.authz import Authz
 from aleph.core import cache, db
 from aleph.index import xref as xref_index
 from aleph.logic.aggregator import get_aggregator
@@ -210,12 +211,14 @@ def should_translate(collection_id: int, foreign_id: str, proxy: EntityProxy) ->
     return False
 
 
-def check_write_entity(entity, authz):
+def check_write_entity(entity: dict[str, Any], authz: Authz) -> bool:
     """Implement the cross-effects of mutable flag and the authz
     system for serialisers and API."""
     if authz.is_admin:
         return True
-    if not entity.get("mutable"):
+    # Older (buggy) index data may hold the flag as a list
+    mutable = ensure_list(entity.get("mutable"))
+    if not mutable or not all(mutable):
         return False
     collection_id = ensure_dict(entity.get("collection")).get("id")
     collection_id = entity.get("collection_id", collection_id)
