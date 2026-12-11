@@ -120,9 +120,7 @@ def resolve() -> WerkzeugResponse:
         file_name=file_name,
         mime_type=mime_type,
         expire=expire,
-        ignore_missing=(
-            bool(collection.lakehouse_uri) if collection is not None else False
-        ),
+        lakehouse=(bool(collection.lakehouse_uri) if collection is not None else False),
     )
     if url is None:
         # The storage backend cannot sign URLs (e.g. local file archive),
