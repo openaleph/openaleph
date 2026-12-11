@@ -15,7 +15,6 @@ implement signing itself.
 
 from datetime import datetime
 from functools import cache, lru_cache
-from pathlib import Path
 from typing import TYPE_CHECKING, Any, Protocol
 from urllib.parse import urlparse
 
@@ -43,6 +42,7 @@ class Archive(BaseArchive, Protocol):
         file_name: str | None = None,
         mime_type: str | None = None,
         expire: datetime | None = None,
+        ignore_missing: bool = False,
     ) -> str | None: ...
 
 
@@ -56,6 +56,7 @@ class ServicelayerArchive(BaseServicelayerArchive):
         file_name: str | None = None,
         mime_type: str | None = None,
         expire: datetime | None = None,
+        ignore_missing: bool = False,
     ) -> str | None:
         url: str | None = self._archive.generate_url(
             content_hash, file_name=file_name, mime_type=mime_type, expire=expire
@@ -67,14 +68,6 @@ class LakehouseArchive(BaseLakehouseArchive):
     """The archive of a lakehouse dataset, addressed by its own storage uri
     instead of the global `LAKEHOUSE_URI` the shared implementation uses."""
 
-    # Signing a blob url is the one thing neither the lakehouse nor the shared
-    # protocol implement, and the servicelayer anystore archive already does it
-    # for every backend `fsspec` can sign for – including the `anystore+http`
-    # one a http lakehouse resolves to. Its implementation only reads `store`,
-    # `_locate_key` and `TIMEOUT` off `self`, so it is borrowed here rather
-    # than restated. It is deliberately not a base class: its constructor would
-    # build a second store and, for a http lakehouse, insist on
-    # `ARCHIVE_API_KEY` / `ARCHIVE_API_SECRET`.
     TIMEOUT = AnystoreArchive.TIMEOUT
     generate_url = AnystoreArchive.generate_url
 
@@ -95,9 +88,7 @@ class LakehouseArchive(BaseLakehouseArchive):
             if self._archive.exists(content_hash):
                 return str(path.ArchiveKey(content_hash).blob)
         except ValueError:
-            # the lakehouse only knows sha256 checksums, but a collection that
-            # was moved there can still have sha1 hashes of the legacy archive
-            # indexed
+            # if checksum is not sha256, ignore
             pass
         return None
 
@@ -106,11 +97,7 @@ class LakehouseArchive(BaseLakehouseArchive):
         sign_kwargs["base_url"] = self._base
         return sign_kwargs
 
-    def archive_file(
-        self, file_path: Path, mime_type: str | None = None, origin: str | None = None
-    ) -> str:
-        # A collection can only point at a lakehouse if it is external, so its
-        # files are written by whatever manages that dataset, not by aleph.
+    def archive_file(self, *args, **kwargs) -> str:
         raise NotImplementedError("Lakehouse archive is read-only.")
 
 
