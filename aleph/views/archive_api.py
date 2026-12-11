@@ -107,18 +107,20 @@ def resolve() -> WerkzeugResponse:
     if mime_type is None:
         mime_type = proxy.first("mimeType", quiet=True)
     expire = datetime.utcnow() + timedelta(hours=1)
-    # The blobs of a collection can live in its own lakehouse dataset instead
-    # of the global archive.
     collection = Collection.by_id(entity.get("collection_id"))
     archive = get_archive(collection)
-    # For storage backends that support signing (S3, GCS), hand out the
-    # signed storage URL directly and save clients the extra hop through
-    # the retrieve endpoint below.
+    # Try to sign if backend can sign and the blob exists, or optimistically
+    # hand out a signed url from an external lakehouse without knowing if it
+    # actually exists (clients may receive 404 then). The reason is the deploy
+    # story of the lakehouse which can be restricted to a signed endpoint only
+    # without the necessary credentials needed to check if a blob exists
+    # beforehand. At least this saves an extra HEAD request
     url = archive.generate_url(
         content_hash,
         file_name=file_name,
         mime_type=mime_type,
         expire=expire,
+        lakehouse=(bool(collection.lakehouse_uri) if collection is not None else False),
     )
     if url is None:
         # The storage backend cannot sign URLs (e.g. local file archive),
