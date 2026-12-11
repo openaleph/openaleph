@@ -4596,7 +4596,7 @@ google = ["google-cloud-storage (>=1.31.0,<3.0.0)", "grpcio (>=1.32.0,<2.0.0)"]
 type = "git"
 url = "https://github.com/openaleph/openaleph-servicelayer.git"
 reference = "HEAD"
-resolved_reference = "b9a2e79a7b09194c7100900f956f7b03eb7bdc43"
+resolved_reference = "19cfdac11cf8f0d767b767f355f20b192307fd30"
 
 [[package]]
 name = "openpyxl"

@@ -42,7 +42,7 @@ class Archive(BaseArchive, Protocol):
         file_name: str | None = None,
         mime_type: str | None = None,
         expire: datetime | None = None,
-        ignore_missing: bool = False,
+        lakehouse: bool = False,
     ) -> str | None: ...
 
 
@@ -56,7 +56,7 @@ class ServicelayerArchive(BaseServicelayerArchive):
         file_name: str | None = None,
         mime_type: str | None = None,
         expire: datetime | None = None,
-        ignore_missing: bool = False,
+        lakehouse: bool = False,
     ) -> str | None:
         url: str | None = self._archive.generate_url(
             content_hash, file_name=file_name, mime_type=mime_type, expire=expire
