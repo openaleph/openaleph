@@ -1,3 +1,17 @@
+## 5.4.2-rc.2 (2026-12-15)
+
+### Feat
+
+- **healthz**: distinguish between container and application health check
+
+### Fix
+
+- **logic/entities**: fix mutable assertion on corrupted index data
+- **archive**: fix kwarg in api view
+- **archive**: pass through lakehouse convention instead
+- **archive**: pass through extra kwargs
+- **api/archive**: allow optimistic signing for lakehouse endpoints
+
 ## 5.4.2-rc.1 (2026-12-11)
 
 ### Fix
