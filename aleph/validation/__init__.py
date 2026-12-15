@@ -1,20 +1,30 @@
-import os
-import yaml
 import logging
-from jsonschema import RefResolver, Draft4Validator
+import os
+
+import yaml
 from apispec import APISpec
 from apispec_webframeworks.flask import FlaskPlugin
+from flask import Flask
+from jsonschema import Draft4Validator, RefResolver
 
 from aleph import __version__
 from aleph.settings import SETTINGS
 from aleph.validation.formats import checker
-from aleph.validation.spec import spec_info, spec_tags, spec_docs
+from aleph.validation.spec import spec_docs, spec_info, spec_tags
 from aleph.validation.util import to_jsonschema
 
 URI = "https://schema.alephdata.org/"
 SCHEMA_DIR = os.path.join(os.path.dirname(__file__), "schema")
 
 log = logging.getLogger(__name__)
+
+# these Flask views don't appear in the API spec docs
+OPENAPI_EXCLUDED_VIEWS = (
+    "static",
+    "base_api.openapi",
+    "base_api.api_v1_message",
+    "sessions_api.oauth_callback",
+)
 
 
 def get_schemata():
@@ -29,9 +39,9 @@ def get_schemata():
     return schemata
 
 
-def get_openapi_spec(app):
+def get_openapi_spec(app: Flask) -> APISpec:
     spec = APISpec(
-        title="Aleph API Documentation",
+        title="OpenAleph API Documentation",
         version=__version__,
         openapi_version="3.0.2",
         info=spec_info,
@@ -42,6 +52,16 @@ def get_openapi_spec(app):
     for name, spec_ in get_schemata().items():
         spec.components.schema(name, spec_)
     return spec
+
+
+def build_openapi_spec(app: Flask) -> dict:
+    spec = get_openapi_spec(app)
+    for name, view in app.view_functions.items():
+        if name in OPENAPI_EXCLUDED_VIEWS:
+            continue
+        log.debug(f"{name} - {view.__qualname__}")
+        spec.path(view=view, app=app)
+    return spec.to_dict()
 
 
 def get_resolver():
