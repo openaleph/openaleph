@@ -5,6 +5,10 @@ updates:
     schedule:
       interval: daily
     open-pull-requests-limit: 99
+    versioning-strategy: "increase"
+    exclude-paths:
+      - "poetry.lock"
+      - "requirements*.txt"
 
   - package-ecosystem: npm
     directory: "/ui"
