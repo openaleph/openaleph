@@ -5,7 +5,7 @@ from datetime import datetime
 
 import structlog
 from banal import hash_data
-from flask import Blueprint, Response, request
+from flask import Blueprint, Request, Response, request
 from flask_babel import get_locale
 from structlog.contextvars import bind_contextvars, clear_contextvars
 
@@ -86,7 +86,13 @@ def get_authz(request):
     return authz
 
 
-def enable_authz(request):
+def enable_authz(request: Request) -> None:
+    if request.endpoint == "base_api.healthz":
+        # Resolving even the anonymous role can query the database, but the
+        # plain health check must not depend on any backing service.
+        request.authz = Authz(None, set())
+        return
+
     authz = get_authz(request)
 
     authz = authz or Authz.from_role(role=None)

@@ -175,5 +175,11 @@ ENV OPENALEPH_ELASTICSEARCH_URI=http://elasticsearch:9200/ \
 RUN mkdir -p /run/prometheus && chown app:app /run/prometheus \
     && chmod +x /docker-entrypoint.sh
 
+# Workers and one-off commands share this image but serve no HTTP, so only probe
+# when the main process is gunicorn.
+HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
+    CMD grep -q gunicorn /proc/1/cmdline || exit 0; \
+        curl -fsS --noproxy '*' -o /dev/null http://127.0.0.1:8000/healthz || exit 1
+
 ENTRYPOINT ["/docker-entrypoint.sh"]
 CMD ["gunicorn", "--config", "/aleph/gunicorn.conf.py", "--workers", "6", "--log-level", "info", "--log-file", "-"]

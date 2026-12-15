@@ -1,5 +1,8 @@
+from unittest.mock import patch
+
 from aleph.core import cache
 from aleph.logic.collections import compute_collections
+from aleph.model import Role
 from aleph.tests.util import TestCase
 
 
@@ -40,14 +43,29 @@ class BaseApiTestCase(TestCase):
         assert res.json["collections"] == 1, res.json
         assert res.json["things"] == 2, res.json
 
-    def test_healthz(self):
-        res = self.client.get("/api/2/healthz?api_key=test-health-key")
+    def test_healthz(self) -> None:
+        # must not touch any backing service
+        error = RuntimeError("no database")
+        with patch.object(Role, "load_id", side_effect=error):
+            with patch("aleph.views.base_api._check_postgres", side_effect=error):
+                for url in ("/healthz", "/healthz?full=0"):
+                    res = self.client.get(url)
+                    assert res.status_code == 200, res
+                    assert res.json["status"] == "ok", res.json
+
+        res = self.client.get("/api/2/healthz")
+        assert res.status_code == 404, res
+
+    def test_healthz_full(self) -> None:
+        res = self.client.get("/healthz?full=1")
         assert res.status_code == 200, res
         assert res.json["status"] == "ok", res.json
 
-    def test_healthz_unauthorized(self):
-        res = self.client.get("/api/2/healthz")
-        assert res.status_code == 401, res
-
-        res = self.client.get("/api/2/healthz?api_key=wrong-key")
-        assert res.status_code == 401, res
+    def test_healthz_full_failure(self) -> None:
+        self.app.config["PROPAGATE_EXCEPTIONS"] = False
+        with patch(
+            "aleph.views.base_api._check_redis", side_effect=RuntimeError("down")
+        ):
+            res = self.client.get("/healthz?full=1")
+        assert res.status_code == 500, res
+        assert res.json["status"] == "error", res.json

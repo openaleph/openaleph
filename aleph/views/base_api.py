@@ -4,14 +4,13 @@ from functools import lru_cache
 from babel import Locale
 from banal import as_bool
 from elasticsearch import TransportError
-from flask import Blueprint, current_app, request
+from flask import Blueprint, Response, current_app, request
 from flask_babel import get_locale, gettext
 from followthemoney import __version__ as ftm_version
 from followthemoney import model
 from followthemoney.exc import InvalidData
 from jwt import DecodeError, ExpiredSignatureError
 from rigour.langs import iso_639_alpha3
-from werkzeug.exceptions import Unauthorized
 
 from aleph import __version__
 from aleph.authz import Authz
@@ -22,7 +21,7 @@ from aleph.model import Collection, Role
 from aleph.settings import SETTINGS
 from aleph.validation import get_openapi_spec
 from aleph.views.context import NotModified, enable_cache
-from aleph.views.util import jsonify, render_xml
+from aleph.views.util import get_flag, jsonify, render_xml
 
 blueprint = Blueprint("base_api", __name__)
 log = logging.getLogger(__name__)
@@ -191,15 +190,24 @@ def sitemap():
     return render_xml("sitemap.xml", collections=collections)
 
 
-@blueprint.route("/api/2/healthz")
-def healthz():
+@blueprint.route("/healthz")
+def healthz() -> Response:
     """
     ---
     get:
       summary: Health check endpoint.
       description: >
-        Use health checks, this checks connections to Database, Archive, Redis,
-        Elasticsearch and the oauth service (if configured).
+        By default this only reports that the API process responds, e.g. for
+        container health checks. With `full=1` it checks connections to
+        Database, Archive, Redis, Elasticsearch and the oauth service (if
+        configured), e.g. for monitoring.
+      parameters:
+      - in: query
+        description: Check the connections to all backing services.
+        name: full
+        schema:
+          type: boolean
+          default: false
       responses:
         '200':
           description: OK
@@ -211,20 +219,18 @@ def healthz():
                   status:
                     type: string
                     example: 'ok'
+        '500':
+          description: A backing service is unavailable (only with `full=1`)
       tags:
       - System
     """
-    if SETTINGS.HEALTH_CHECK_API_KEY:
-        api_key = request.args.get("api_key")
-        if api_key != SETTINGS.HEALTH_CHECK_API_KEY:
-            raise Unauthorized("Invalid or missing API key")
-
-    _check_postgres()
-    _check_elasticsearch()
-    _check_redis()
-    _check_archive()
-    if SETTINGS.OAUTH:
-        _check_oauth()
+    if get_flag("full", default=False):
+        _check_postgres()
+        _check_elasticsearch()
+        _check_redis()
+        _check_archive()
+        if SETTINGS.OAUTH:
+            _check_oauth()
 
     return jsonify({"status": "ok"})
 

@@ -2,7 +2,7 @@
 
 The OpenAleph API doesn't enforce HTTPS, set security headers, handle CORS or rate limit requests. A production deployment needs a public-facing reverse proxy (nginx, Traefik, Caddy, a Kubernetes ingress, …) that does.
 
-The nginx inside the `aleph-ui` image only serves the UI build and passes `/api` through to the API service. It sets none of the settings below and isn't meant to face the internet. Point the reverse proxy at it, or route `/api` directly to the API service (port `8000`) and everything else to the UI (port `8080`).
+The nginx inside the `aleph-ui` image only serves the UI build and passes `/api` and `/healthz` through to the API service. It sets none of the settings below and isn't meant to face the internet. Point the reverse proxy at it, or route `/api` and `/healthz` directly to the API service (port `8000`) and everything else to the UI (port `8080`).
 
 ## Required
 
@@ -30,6 +30,8 @@ The API doesn't rate limit anonymous requests. If password login is enabled, lim
 - `POST /api/2/roles/code` – sends a sign-up e-mail to any address
 
 Both are disabled when `ALEPH_PASSWORD_LOGIN` is off, which is the default once OAuth (e.g. Keycloak) is configured.
+
+`/healthz?full=1` is unauthenticated and queries all backing services, so limit it or restrict it to your monitoring.
 
 Public instances should also limit anonymous `/api` traffic. A request is authenticated if it carries an `Authorization` header or an `api_key` query parameter.
 

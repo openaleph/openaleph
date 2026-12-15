@@ -454,6 +454,11 @@ HTTPS enforcement, HSTS, security headers (Content Security Policy, Permissions-
 - **Default**: `9100`
 - **Description**: Port number for Prometheus metrics endpoint.
 
+### Health checks
+
+- `GET /healthz` – returns `200` if the API process responds, without checking any backing service. The Docker image uses it as its `HEALTHCHECK`.
+- `GET /healthz?full=1` – checks PostgreSQL, Elasticsearch, Redis, the archive and the OAuth provider (if configured), returns `500` if one of them fails. Use this for monitoring.
+
 ---
 
 ## External Services
