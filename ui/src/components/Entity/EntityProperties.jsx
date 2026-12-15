@@ -110,6 +110,45 @@ class EntityProperties extends React.PureComponent {
                   </span>
                 </li>
               )}
+              {entity.firstSeen && (
+                <li key="first-seen">
+                  <span className="key">
+                    <FormattedMessage
+                      id="infoMode.firstSeen"
+                      defaultMessage="First crawled"
+                    />
+                  </span>
+                  <span className="value">
+                    <Date value={entity.firstSeen} />
+                  </span>
+                </li>
+              )}
+              {entity.lastSeen && (
+                <li key="last-seen">
+                  <span className="key">
+                    <FormattedMessage
+                      id="infoMode.lastSeen"
+                      defaultMessage="Last crawled"
+                    />
+                  </span>
+                  <span className="value">
+                    <Date value={entity.lastSeen} />
+                  </span>
+                </li>
+              )}
+              {entity.lastChange && (
+                <li key="last-change">
+                  <span className="key">
+                    <FormattedMessage
+                      id="infoMode.lastChange"
+                      defaultMessage="Last changed"
+                    />
+                  </span>
+                  <span className="value">
+                    <Date value={entity.lastChange} />
+                  </span>
+                </li>
+              )}
             </ul>
           </div>
         )}
