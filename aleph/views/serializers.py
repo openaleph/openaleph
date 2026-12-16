@@ -1,5 +1,6 @@
 import logging
 import re
+from typing import Any
 
 from banal import ensure_list
 from flask import request
@@ -36,6 +37,8 @@ log = logging.getLogger(__name__)
 
 TRACER_URI = env.get("REDIS_URL")
 BASE64_ENCODED_PATTERN = re.compile(r"=\?{1}(.+)\?{1}([B|Q])\?{1}(.+)\?{1}=.*")
+# Values beyond this per property are returned as plain IDs, not resolved
+MAX_RESOLVE_VALUES = 1000
 
 
 class Serializer(object):
@@ -141,7 +144,12 @@ class RoleSerializer(Serializer):
         obj["shallow"] = obj.get("shallow", True)
         if self.nested:
             obj.pop("api_key", None)
-        if not obj["writeable"]:
+
+        if request.authz.logged_in and obj.get("id") == str(request.authz.id):
+            role = request.authz.role
+            obj["investigations_limit"] = role.investigations_limit
+            obj["investigations_count"] = Collection.count_casefiles_by_creator(role.id)
+        else:  # someone else is looking at that role, drop all sensitive data
             obj.pop("has_password", None)
             obj.pop("is_admin", None)
             obj.pop("is_muted", None)
@@ -211,7 +219,21 @@ class PermissionSerializer(Serializer):
 
 
 class EntitySerializer(Serializer):
-    def collect(self, obj):
+    def __init__(
+        self, nested: bool = False, detail_view: bool = False, dehydrate: bool = False
+    ) -> None:
+        super().__init__(nested=nested, detail_view=detail_view)
+        self.dehydrate = dehydrate
+
+    def resolve_inline(self, entity_id: str) -> dict[str, Any] | None:
+        """Entities inlined as property values are always dehydrated."""
+        data = resolver.get(request, Entity, entity_id)
+        if data is None:
+            return None
+        serializer = EntitySerializer(nested=True, dehydrate=True)
+        return serializer.serialize(dict(data))
+
+    def collect(self, obj: dict[str, Any]) -> None:
         self.queue(Collection, obj.get("collection_id"))
         self.queue(Role, obj.get("role_id"))
         schema = model.get(obj.get("schema"))
@@ -225,16 +247,21 @@ class EntitySerializer(Serializer):
             prop_range = prop.range
             if prop_range is not None and prop_range.is_a(Document.SCHEMA):
                 prop_range = model.get(Document.SCHEMA)
-            for value in ensure_list(values):
+            for value in ensure_list(values)[:MAX_RESOLVE_VALUES]:
                 self.queue(Entity, value, schema=prop_range)
 
     def _serialize(self, obj):  # noqa: C901
         proxy = make_entity_proxy(dict(obj))
+        if self.dehydrate:
+            keep = {*proxy.schema.caption, *proxy.schema.featured}
+            for name in list(proxy.properties):
+                if name not in keep:
+                    proxy.pop(name)
         properties = {}
         for prop, value in proxy.itervalues():
             properties.setdefault(prop.name, [])
             if prop.type == registry.entity and not self.nested:
-                entity = self.resolve(Entity, value, EntitySerializer)
+                entity = self.resolve_inline(value)
                 if entity is not None:
                     entity["shallow"] = True
                     value = entity
@@ -287,6 +314,10 @@ class EntitySerializer(Serializer):
         # Phasing out multi-values here (2021-01):
         obj["created_at"] = min(ensure_list(obj.get("created_at")), default=None)
         obj["updated_at"] = max(ensure_list(obj.get("updated_at")), default=None)
+        # nk-style processing metadata
+        obj["first_seen"] = min(ensure_list(obj.get("first_seen")), default=None)
+        obj["last_seen"] = max(ensure_list(obj.get("last_seen")), default=None)
+        obj["last_change"] = max(ensure_list(obj.get("last_change")), default=None)
 
         # Adding processing triggers and status for documents only (detail view)
         if self.detail_view and proxy.schema.is_a(Document.SCHEMA):

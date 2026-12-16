@@ -201,6 +201,14 @@ export function selectInvestigator(state) {
   return role.is_investigator || false;
 }
 
+export function selectInvestigationQuota(state) {
+  const role = selectCurrentRole(state);
+  /* eslint-disable camelcase */
+  const limit = role.investigations_limit ?? null;
+  const count = role.investigations_count ?? 0;
+  return { limit, count, reached: limit !== null && count >= limit };
+}
+
 export function selectAdmin(state) {
   const role = selectCurrentRole(state);
   /* eslint-disable camelcase */
@@ -302,6 +310,9 @@ export function selectEntity(state, entityId) {
   result.role = entity.role;
   result.createdAt = entity.created_at;
   result.updatedAt = entity.updated_at;
+  result.firstSeen = entity.first_seen;
+  result.lastSeen = entity.last_seen;
+  result.lastChange = entity.last_change;
   result.highlight = entity.highlight;
   result.latinized = entity.latinized;
   result.isPending = !!entity.isPending;
