@@ -27,7 +27,7 @@ def require(*predicates):
     """Check if a user is allowed a set of predicates."""
     for predicate in predicates:
         if not predicate:
-            raise Forbidden("Sorry, you're not permitted to do this!")
+            raise Forbidden()
 
 
 def obj_or_404(obj):

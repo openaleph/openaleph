@@ -11,6 +11,7 @@ from followthemoney import model
 from followthemoney.exc import InvalidData
 from jwt import DecodeError, ExpiredSignatureError
 from rigour.langs import iso_639_alpha3
+from werkzeug.exceptions import Forbidden
 
 from aleph import __version__
 from aleph.authz import Authz
@@ -304,11 +305,15 @@ def handle_bad_request(err):
 
 
 @blueprint.app_errorhandler(403)
-def handle_authz_error(err):
+def handle_authz_error(err: Forbidden) -> Response:
+    message = gettext("You are not authorized to do this.")
+    # Views can give a specific (translated) reason
+    if err.description != Forbidden.description:
+        message = err.description
     return jsonify(
         {
             "status": "error",
-            "message": gettext("You are not authorized to do this."),
+            "message": message,
             "roles": request.authz.roles,
         },
         status=403,
