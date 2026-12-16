@@ -11,7 +11,7 @@ from followthemoney import model
 from followthemoney.exc import InvalidData
 from jwt import DecodeError, ExpiredSignatureError
 from rigour.langs import iso_639_alpha3
-from werkzeug.exceptions import Forbidden, Unauthorized
+from werkzeug.exceptions import Forbidden
 
 from aleph import __version__
 from aleph.authz import Authz
