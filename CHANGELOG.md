@@ -1,3 +1,14 @@
+## 5.4.2-rc.3 (2026-12-16)
+
+### Feat
+
+- restrict number of investigations to create
+
+### Fix
+
+- **views**: remove unused import
+- **views**: make investigations limit work
+
 ## 5.4.2-rc.2 (2026-12-15)
 
 ### Feat
