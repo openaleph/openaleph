@@ -29,7 +29,13 @@ def _massage_entities(
         if safe:
             entity = remove_checksums(entity)
         entity.context = {"role_id": role_id, "mutable": mutable}
-        for field, func in (("created_at", min), ("updated_at", max)):
+        for field, func in (
+            ("created_at", min),
+            ("updated_at", max),
+            ("first_seen", min),
+            ("last_seen", max),
+            ("last_change", max),
+        ):
             ts = func(ensure_list(data.get(field)), default=None)
             dt = registry.date.to_datetime(ts)
             if dt is not None:
