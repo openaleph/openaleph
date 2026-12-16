@@ -747,7 +747,7 @@ class CollectionsApiTestCase(TestCase):
         SETTINGS.INVESTIGATOR_MAX_INVESTIGATIONS = 1
         admin, admin_headers = self.login("limited_admin", is_admin=True)
         assert admin.investigations_limit is None
-        for label in ("a", "b"):
+        for label in ("admin one", "admin two"):
             res = self.client.post(url, json={"label": label}, headers=admin_headers)
             assert res.status_code == 200, res.json
 

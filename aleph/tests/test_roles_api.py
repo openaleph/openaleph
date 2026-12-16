@@ -203,9 +203,9 @@ class RolesApiTestCase(TestCase):
         role, headers = self.login("quota1")
         _, admin_headers = self.login("quota_admin", is_admin=True)
 
-        # no group set: unlimited
+        # no group set: unlimited, unset values are stripped from the response
         res = self.client.get(f"/api/2/roles/{role.id}", headers=headers)
-        assert res.json["investigations_limit"] is None
+        assert "investigations_limit" not in res.json
         assert res.json["investigations_count"] == 0
 
         SETTINGS.INVESTIGATOR_GROUP = "investigator"
