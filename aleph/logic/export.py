@@ -5,6 +5,7 @@ import shutil
 from tempfile import mkdtemp
 from zipfile import ZipFile
 
+import aiohttp
 import orjson
 from followthemoney.export.excel import ExcelExporter
 from followthemoney.helpers import entity_filename
@@ -290,7 +291,15 @@ def delete_expired_exports():
             if export.content_hash is not None:
                 counts = list(checksums_count([export.content_hash]))
                 if counts[0][1] == 0:
-                    archive.delete_file(export.content_hash)
+                    try:
+                        archive.delete_file(export.content_hash)
+                    except aiohttp.ClientResponseError as exc:
+                        if exc.status != 403:
+                            raise
+                        log.warning(
+                            "Export [%s] delete forbidden (http 403)",
+                            export.content_hash,
+                        )
         export.deleted = True
         db.session.add(export)
     db.session.commit()
