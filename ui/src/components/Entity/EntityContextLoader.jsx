@@ -38,7 +38,7 @@ import {
   entityReferencesQuery,
 } from 'queries';
 
-class EntityContextLoader extends PureComponent {
+export class EntityContextLoader extends PureComponent {
   componentDidMount() {
     this.fetchIfNeeded();
   }
@@ -75,7 +75,8 @@ class EntityContextLoader extends PureComponent {
     }
 
     const { percolateQuery, percolateResult } = this.props;
-    const showPercolate = entity?.schema?.isDocument() && !isPreview;
+    const showPercolate =
+      entity?.schema?.isDocument() && !isPreview && !entity.schema.isA('Table');
     if (showPercolate && percolateResult.shouldLoad) {
       this.props.queryPercolate({ query: percolateQuery });
     }
