@@ -2,116 +2,118 @@ site_name: OpenAleph
 site_url: https://darc.li/docs/openaleph
 repo_url: https://github.com/openaleph/openaleph
 theme:
-  name: material
-  logo: https://darcdn.et/openaleph/Logo/RGB/Open-Aleph-Logo-RGB-Square-Neg.svg
-  favicon: https://darcdn.et/style/logos/darc/favicon.ico
-  palette:
-    - media: "(prefers-color-scheme: dark)"
-      scheme: slate
-      toggle:
-        icon: lucide/sun
-        name: Switch to light mode
-    - media: "(prefers-color-scheme: light)"
-      scheme: default
-      toggle:
-        icon: lucide/moon
-        name: Switch to dark mode
+    name: material
+    logo: https://darcdn.et/openaleph/Logo/RGB/Open-Aleph-Logo-RGB-Square-Neg.svg
+    favicon: https://darcdn.et/style/logos/darc/favicon.ico
+    palette:
+        - media: '(prefers-color-scheme: dark)'
+          scheme: slate
+          toggle:
+              icon: lucide/sun
+              name: Switch to light mode
+        - media: '(prefers-color-scheme: light)'
+          scheme: default
+          toggle:
+              icon: lucide/moon
+              name: Switch to dark mode
 
-  features:
-    - navigation.instant
-    - navigation.tracking
-    - navigation.sections
-    # - navigation.footer
-    - toc.follow
-    - content.code.copy
-  custom_dir: docs/overrides
+    features:
+        - navigation.instant
+        - navigation.tracking
+        - navigation.sections
+        # - navigation.footer
+        - toc.follow
+        - content.code.copy
+    custom_dir: docs/overrides
 extra_css:
-  - https://darcdn.et/style/darc-zensical.css
+    - https://darcdn.et/style/darc-zensical.css
 extra:
-  logo_light: https://darcdn.et/openaleph/Logo/RGB/Open-Aleph-Logo-RGB-Square-Pos.svg
-  social:
-    - icon: lucide/mail
-      link: mailto:hi@dataresearchcenter.org
-    - icon: lucide/globe
-      link: https://openaleph.org
-    - icon: simple/github
-      link: https://github.com/openaleph/openaleph
-    - icon: fontawesome/brands/linkedin
-      link: https://www.linkedin.com/company/dataresearchcenter/
+    logo_light: https://darcdn.et/openaleph/Logo/RGB/Open-Aleph-Logo-RGB-Square-Pos.svg
+    social:
+        - icon: lucide/mail
+          link: mailto:hi@dataresearchcenter.org
+        - icon: lucide/globe
+          link: https://openaleph.org
+        - icon: simple/github
+          link: https://github.com/openaleph/openaleph
+        - icon: fontawesome/brands/linkedin
+          link: https://www.linkedin.com/company/dataresearchcenter/
 markdown_extensions:
-  - pymdownx.highlight:
-      anchor_linenums: true
-      line_spans: __span
-      pygments_lang_class: true
-  - pymdownx.inlinehilite
-  - pymdownx.snippets
-  - pymdownx.superfences:
-      custom_fences:
-        - name: mermaid
-          class: mermaid
-          format: !!python/name:pymdownx.superfences.fence_code_format
-  - pymdownx.details
-  - pymdownx.tasklist:
-      custom_checkbox: true
-  - pymdownx.tabbed:
-      alternate_style: true
-  - admonition
-  - attr_list
-  - md_in_html
-  - footnotes
+    - pymdownx.highlight:
+          anchor_linenums: true
+          line_spans: __span
+          pygments_lang_class: true
+    - pymdownx.inlinehilite
+    - pymdownx.snippets
+    - pymdownx.superfences:
+          custom_fences:
+              - name: mermaid
+                class: mermaid
+                format: !!python/name:pymdownx.superfences.fence_code_format
+    - pymdownx.details
+    - pymdownx.tasklist:
+          custom_checkbox: true
+    - pymdownx.tabbed:
+          alternate_style: true
+    - admonition
+    - attr_list
+    - md_in_html
+    - footnotes
 plugins:
-  - search
-  # - mkdocstrings:
-  #     default_handler: python
-  #     handlers:
-  #       python:
-  #         options:
-  #           docstring_style: google
-  #           show_root_heading: false
-  #           show_object_full_path: false
+    - search
+    # - mkdocstrings:
+    #     default_handler: python
+    #     handlers:
+    #       python:
+    #         options:
+    #           docstring_style: google
+    #           show_root_heading: false
+    #           show_object_full_path: false
 
 nav:
-  - Home: index.md
-  - User Guide:
-      - Getting Started:
-          - In This Section: user-guide/101/index.md
-          - Key Terms: user-guide/101/key-terms.md
-          - Navigate the Homepage: user-guide/101/homepage.md
-          - Basic Search: user-guide/101/basic-search.md
-      - Searching and Filtering:
-          - In This Section: user-guide/102/index.md
-          - Advanced Search: user-guide/102/advanced-search.md
-          - Dataset Overview: user-guide/102/dataset-overview.md
-          - Navigating Within Datasets: user-guide/102/dataset-search.md
-      - Investigations and Collaboration:
-          - In This Section: user-guide/103/index.md
-          - Creating Investigations: user-guide/103/investigations.md
-          - Map Data: user-guide/103/map-data.md
-          - Network Diagrams: user-guide/103/network-diagrams.md
-          - Understand Permissions: user-guide/103/permissions.md
-          - Manage Access: user-guide/103/manage-access.md
-          - Cross-Referencing: user-guide/103/cross-reference.md
-      - The CLI and Python library:
-          - In This Section: user-guide/104/index.md
-          - Installation: user-guide/104/install.md
-          - The Command Line Interface: user-guide/104/cli.md
-          - Using the library in Python scripts: user-guide/104/python.md
-  - Admin Guide:
-      - Read this first: dev-admin-guide/101/index.md
-      - Deployment:
-        - Services overview: dev-admin-guide/102/services.md
-        - Configuration reference: dev-admin-guide/102/configuration.md
-        - Reverse proxy: dev-admin-guide/102/reverse-proxy.md
-        - Docker example: dev-admin-guide/102/docker.md
-        - Backup strategy: dev-admin-guide/102/backup.md
-      - Migration:
-        - Versions overview: dev-admin-guide/103/versions.md
-        - Re-indexing: dev-admin-guide/103/reindex.md
-        - Upgrade from 3.x: dev-admin-guide/103/upgrade-3x.md
-        - Upgrade from 4.x: dev-admin-guide/103/upgrade-4x.md
-  - Development:
-      - Getting Started: dev-admin-guide/104/index.md
-      - Setup Guide: dev-admin-guide/104/setup.md
-      - Architecture: dev-admin-guide/104/architecture.md
-      - Docker & CI: dev-admin-guide/104/docker.md
-  - Power User Blogpost Series: https://openaleph.org/blog/
+    - Home: index.md
+    - User Guide:
+          - Getting Started:
+                - In This Section: user-guide/101/index.md
+                - Key Terms: user-guide/101/key-terms.md
+                - Navigate the Homepage: user-guide/101/homepage.md
+                - Basic Search: user-guide/101/basic-search.md
+          - Searching and Filtering:
+                - In This Section: user-guide/102/index.md
+                - Advanced Search: user-guide/102/advanced-search.md
+                - Dataset Overview: user-guide/102/dataset-overview.md
+                - Navigating Within Datasets: user-guide/102/dataset-search.md
+          - Investigations and Collaboration:
+                - In This Section: user-guide/103/index.md
+                - Creating Investigations: user-guide/103/investigations.md
+                - Map Data: user-guide/103/map-data.md
+                - Network Diagrams: user-guide/103/network-diagrams.md
+                - Understand Permissions: user-guide/103/permissions.md
+                - Manage Access: user-guide/103/manage-access.md
+                - Cross-Referencing: user-guide/103/cross-reference.md
+          - The CLI and Python library:
+                - In This Section: user-guide/104/index.md
+                - Installation: user-guide/104/install.md
+                - The Command Line Interface: user-guide/104/cli.md
+                - Using the library in Python scripts: user-guide/104/python.md
+    - Admin Guide:
+          - Read this first: dev-admin-guide/101/index.md
+          - Deployment:
+                - Services overview: dev-admin-guide/102/services.md
+                - Configuration reference: dev-admin-guide/102/configuration.md
+                - Reverse proxy: dev-admin-guide/102/reverse-proxy.md
+                - Docker example: dev-admin-guide/102/docker.md
+                - Backup strategy: dev-admin-guide/102/backup.md
+          - Migration:
+                - Versions overview: dev-admin-guide/103/versions.md
+                - Re-indexing: dev-admin-guide/103/reindex.md
+                - Upgrade from 3.x: dev-admin-guide/103/upgrade-3x.md
+                - Upgrade from 4.x: dev-admin-guide/103/upgrade-4x.md
+    - Development:
+          - Getting Started: dev-admin-guide/104/index.md
+          - Setup Guide: dev-admin-guide/104/setup.md
+          - Architecture: dev-admin-guide/104/architecture.md
+          - Docker & CI: dev-admin-guide/104/docker.md
+    - API:
+          - Endpoint reference: api/reference.md
+    - Power User Blogpost Series: https://openaleph.org/blog/
