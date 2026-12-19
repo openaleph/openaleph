@@ -33,6 +33,11 @@ EXPECTED_ENDPOINTS = {
     "entities_api.create",
     "entities_api.view",
     "entities_api.similar",
+    "entities_api.nearby",
+    "entities_api.more_like_this",
+    "entities_api.percolate",
+    "entities_api.mentions",
+    "entities_api.thread",
     "entities_api.tags",
     "entities_api.update",
     "entities_api.delete",
@@ -51,6 +56,18 @@ EXPECTED_ENDPOINTS = {
     "archive_api.resolve",
     "archive_api.retrieve",
 }
+
+
+# The other sub-paths of one entity that only read. A token that cannot read
+# the entity is refused on each; one that can sees nothing of another
+# collection.
+ENTITY_READ_PATHS = (
+    "/more_like_this",
+    "/nearby",
+    "/percolate",
+    "/mentions",
+    "/thread",
+)
 
 
 class ScopedTokenTestCase(TestCase):
@@ -846,6 +863,23 @@ class ScopedTokenDataTestCase(ScopedTokenTestCase):
         res = self.client.get(url, headers=self.scoped_a)
         assert res.status_code == 403, res
 
+    def test_entity_read_paths(self):
+        for path in ENTITY_READ_PATHS:
+            url = "/api/2/entities/%s%s" % (self.id_b, path)
+            res = self.client.get(url, headers=self.headers)
+            assert res.status_code != 403, (url, res.status_code)
+            res = self.client.get(url, headers=self.scoped_a)
+            assert res.status_code == 403, (url, res.status_code)
+            # Allowed on the token's own entity: answered, or refused only
+            # because the path does not apply to this kind of entity.
+            url = "/api/2/entities/%s%s" % (self.id_a, path)
+            res = self.client.get(url, headers=self.scoped_a)
+            assert res.status_code in (200, 400), (url, res.status_code)
+            text = res.get_data(as_text=True)
+            assert self.id_b not in text, (url, text)
+            assert "Collection B" not in text, (url, text)
+            assert self.col_ns_x not in text, (url, text)
+
     def test_similar_and_match(self):
         url = "/api/2/entities/%s/similar" % self.id_a
         res = self.client.get(url, headers=self.headers)
@@ -1124,6 +1158,10 @@ class ScopedTokenEndpointTestCase(ScopedTokenTestCase):
             "collections_api.update",
             "collections_api.delete",
             "entities_api.export",
+            "entities_api.ingest",
+            "entities_api.analyze",
+            "entities_api.transcribe",
+            "entities_api.translate",
             "xref_api.export",
             "exports_api.index",
             "alerts_api.create",

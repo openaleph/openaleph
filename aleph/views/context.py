@@ -27,7 +27,13 @@ blueprint = Blueprint("context", __name__)
 # endpoint -- including any added in the future -- refuses a scoped token,
 # whatever the owner of the token is allowed to do there. The list holds
 # reading and writing *data* inside collections, each of which checks the
-# collection through `Authz.can()` or `Authz.search_auth`. It deliberately
+# collection through `Authz.can()` or `Authz.search_auth`. Of an entity's
+# own sub-paths it holds those that only read (similar, more_like_this,
+# nearby, percolate, mentions, thread, tags, entitysets): each checks the
+# entity's collection and filters what it returns through `search_auth`, or
+# stays inside that one collection. It holds none that queues work (ingest,
+# analyze, transcribe, translate), and not expand, which resolves referenced
+# entities by id. It deliberately
 # leaves out everything about the account (roles, groups, sessions, tokens,
 # alerts, notifications, bookmarks, tags, exports) and everything that
 # administers a collection (create, update, delete, permissions, mappings,
@@ -44,6 +50,11 @@ SCOPED_TOKEN_ENDPOINTS = frozenset(
         "entities_api.create",
         "entities_api.view",
         "entities_api.similar",
+        "entities_api.nearby",
+        "entities_api.more_like_this",
+        "entities_api.percolate",
+        "entities_api.mentions",
+        "entities_api.thread",
         "entities_api.tags",
         "entities_api.update",
         "entities_api.delete",
