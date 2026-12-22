@@ -148,8 +148,11 @@ clean:
 migrations:
 	FLASK_APP=aleph.wsgi flask db migrate
 
-documentation:
+docs-api:
+	python contrib/docs/generate_api_reference.py docs/api/reference.md
+
+documentation: docs-api
 	zensical build
 	putfs sync --delete ./site putfs://static.darc.host/darc.li/docs/openaleph
 
-.PHONY: services stop api worker ui upgrade update shell tail test lint format build install dev clean up bump
+.PHONY: docs-api documentation services stop api worker ui upgrade update shell tail test lint format build install dev clean up bump
